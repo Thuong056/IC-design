@@ -1,0 +1,116 @@
+envSetVal("asimenv.startup" "projectDir" 'string "/dev/shm/opamp_work/sim")
+simulator('spectre)
+
+; 1) ICMR exact numbers for NN, SS, FF (from already-simulated results!)
+printf("=== 1. ICMR EXACT NUMBERS ===\n")
+foreach(crn '("NN" "SS" "FF")
+  openResults(sprintf(nil "/dev/shm/opamp_work/sim_icmr_%s" crn))
+  selectResult('dc)
+  vo = v("VOUT")
+  slope = deriv(vo)
+  vos_06 = value(vo 0.6) - 0.6
+  let((vmin99 vmax99 vmin95 vmax95 x s)
+    vmin99 = nil vmax99 = nil vmin95 = nil vmax95 = nil
+    x = 0.0
+    while(x <= 1.2001
+      s = value(slope x)
+      when(s && s >= 0.99
+        when(!vmin99 vmin99 = x)
+        vmax99 = x
+      )
+      when(s && s >= 0.95
+        when(!vmin95 vmin95 = x)
+        vmax95 = x
+      )
+      x = x + 0.005
+    )
+    printf("ICMR %s: VOS(@0.6V)=%.4f mV | slope>=0.99: [%.3f V, %.3f V] (span=%.3f V) | slope>=0.95: [%.3f V, %.3f V] (span=%.3f V)\n"
+      crn vos_06*1e3
+      if(vmin99 vmin99 -1.0) if(vmax99 vmax99 -1.0)
+      if(vmin99 && vmax99 (vmax99 - vmin99) 0.0)
+      if(vmin95 vmin95 -1.0) if(vmax95 vmax95 -1.0)
+      if(vmin95 && vmax95 (vmax95 - vmin95) 0.0))
+  )
+)
+
+; 2) ICMR Saturation boundary check (NN, 27C)
+printf("=== 2. ICMR SATURATION REGIONS (NN, 27C) ===\n")
+design("OpAmp_90nm" "opamp_2stage_icmr_tb" "schematic")
+resultsDir("/dev/shm/opamp_work/sim_icmr_sat2")
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+desVar("vdd_val" 1.2)
+temp(27)
+delete('analysis)
+analysis('dc ?saveOppoint t)
+foreach(vc '(0.02 0.05 0.10 0.15 0.20 0.25 0.60 0.70 0.75 0.80 0.85 0.90 0.95)
+  desVar("vcm" vc)
+  run()
+  selectResult('dcOp)
+  vout_dc = v("VOUT" ?result "dcOp")
+  selectResult('dcOpInfo)
+  printf("Vcm=%.2fV: VOUT=%.4fV | reg[M8,M5,M1,M2,M3,M4,M7,M6]=%L,%L,%L,%L,%L,%L,%L,%L\n"
+    vc vout_dc
+    pv("I0.M8" "region" ?result "dcOpInfo")
+    pv("I0.M5" "region" ?result "dcOpInfo")
+    pv("I0.M1" "region" ?result "dcOpInfo")
+    pv("I0.M2" "region" ?result "dcOpInfo")
+    pv("I0.M3" "region" ?result "dcOpInfo")
+    pv("I0.M4" "region" ?result "dcOpInfo")
+    pv("I0.M7" "region" ?result "dcOpInfo")
+    pv("I0.M6" "region" ?result "dcOpInfo"))
+)
+
+; 3) Check SS_1.08V_85C operating point regions
+printf("=== 3. SS_1.08V_85C REGION CHECK ===\n")
+openResults("/dev/shm/opamp_work/sim_pvt_SS_1.08V_85C")
+selectResult('dcOpInfo)
+foreach(m '("I0.M8" "I0.M5" "I0.M1" "I0.M2" "I0.M3" "I0.M4" "I0.M7" "I0.M6")
+  printf("  %s: reg=%L VGS=%.4f VDS=%.4f VTH=%.4f VDSAT=%.4f\n"
+    m pv(m "region" ?result "dcOpInfo")
+    pv(m "vgs" ?result "dcOpInfo") pv(m "vds" ?result "dcOpInfo")
+    pv(m "vth" ?result "dcOpInfo") pv(m "vdsat" ?result "dcOpInfo"))
+)
+
+; 4) Transient 5 corners (NN, SS, FF, SF, FS) with safe last-crossing helper
+procedure(lastCrossVal(x)
+  cond(
+    (null(x) nil)
+    (listp(x) car(last(x)))
+    (t x)
+  )
+)
+
+printf("=== 4. TRANSIENT 5 CORNERS (0.4V <-> 0.8V) ===\n")
+design("OpAmp_90nm" "opamp_2stage_tran_tb" "schematic")
+temp(27)
+delete('analysis)
+analysis('tran ?stop "2u")
+
+foreach(crn '("NN" "SS" "FF" "SF" "FS")
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  resultsDir(sprintf(nil "/dev/shm/opamp_work/sim_tran_%s" crn))
+  run()
+  selectResult('tran)
+  vt = v("VOUT")
+  vt_r = clip(vt 200n 1.1u)
+  vt_f = clip(vt 1.2u 1.99u)
+  os_p = (ymax(vt_r) - 0.8) / 0.4 * 100.0
+  us_n = (0.4 - ymin(vt_f)) / 0.4 * 100.0
+  sr_p = slewRate(vt 0.4 nil 0.8 nil 10 90) / 1e6
+  sr_n = abs(slewRate(vt 0.8 nil 0.4 nil 10 90)) / 1e6
+  c1 = lastCrossVal(cross(vt_r 0.804 0 "falling"))
+  c2 = lastCrossVal(cross(vt_r 0.796 0 "rising"))
+  ts_r1 = max(if(c1 (c1 - 200e-9)*1e9 0.0) if(c2 (c2 - 200e-9)*1e9 0.0))
+  c3 = lastCrossVal(cross(vt_r 0.8004 0 "falling"))
+  c4 = lastCrossVal(cross(vt_r 0.7996 0 "rising"))
+  ts_r01 = max(if(c3 (c3 - 200e-9)*1e9 0.0) if(c4 (c4 - 200e-9)*1e9 0.0))
+  f1 = lastCrossVal(cross(vt_f 0.396 0 "rising"))
+  f2 = lastCrossVal(cross(vt_f 0.404 0 "falling"))
+  ts_f1 = max(if(f1 (f1 - 1.2e-6)*1e9 0.0) if(f2 (f2 - 1.2e-6)*1e9 0.0))
+  printf("TRAN %s: SR+=%5.2f V/us | SR-=%5.2f V/us | OS+=%5.2f%% | US-=%5.2f%% | ts1%%_r=%5.1f ns | ts0.1%%_r=%5.1f ns | ts1%%_f=%5.1f ns\n"
+    crn sr_p sr_n os_p us_n ts_r1 ts_r01 ts_f1)
+  ocnPrint(?output sprintf(nil "/dev/shm/opamp_work/tran_%s.txt" crn) v("VINP") vt ?numberNotation 'scientific)
+)
+
+printf("FOLLOWUP_SIMS_DONE\n")
+exit()

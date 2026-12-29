@@ -1,0 +1,369 @@
+simulator('spectre)
+
+; =======================================================================
+; 1) ICMR & UNITY-GAIN DC SWEEP (NN, SS, FF @ 27C, VDD=1.2V)
+; =======================================================================
+printf("\n================ 1. ICMR & DC OFFSET ================\n")
+design("OpAmp_90nm" "opamp_2stage_icmr_tb" "schematic")
+desVar("vdd_val" 1.2)
+desVar("vcm" 0.6)
+temp(27)
+
+foreach(crn '("NN" "SS" "FF")
+  resultsDir(sprintf(nil "/dev/shm/opamp_work/sim_icmr_%s" crn))
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  analysis('dc ?param "vcm" ?start "0" ?stop "1.2" ?step "0.005" ?saveOppoint t)
+  run()
+  selectResult('dc)
+  vo = v("VOUT")
+  vi = v("VINP")
+  slope = deriv(vo)
+  vos_06 = value(vo 0.6) - 0.6
+  ; Export NN curve for plotting (VOUT, err, slope, plus key node voltages)
+  when(crn == "NN"
+    ocnPrint(?output "/dev/shm/opamp_work/icmr_nn.txt"
+      vi vo (vo - vi) slope v("I0.VTAIL") v("I0.N1") v("I0.N2")
+      ?numberNotation 'scientific)
+  )
+  ; Find ICMR where slope >= 0.99 (and also check 0.95)
+  ; Scan manually from 0.0 to 1.2 step 0.005
+  let((vmin99 vmax99 vmin95 vmax95 x s)
+    vmin99 = nil vmax99 = nil vmin95 = nil vmax95 = nil
+    x = 0.0
+    while(x <= 1.2001
+      s = value(slope x)
+      when(s && s >= 0.99
+        when(!vmin99 vmin99 = x)
+        vmax99 = x
+      )
+      when(s && s >= 0.95
+        when(!vmin95 vmin95 = x)
+        vmax95 = x
+      )
+      x = x + 0.005
+    )
+    printf("ICMR %s: VOS(@0.6V)=%+.4f mV | slope>=0.99: [%.3f V, %.3f V] (span=%.3f V) | slope>=0.95: [%.3f V, %.3f V]\n"
+      crn vos_06*1e3
+      if(vmin99 vmin99 -1.0) if(vmax99 vmax99 -1.0)
+      if(vmin99 && vmax99 (vmax99 - vmin99) 0.0)
+      if(vmin95 vmin95 -1.0) if(vmax95 vmax95 -1.0))
+  )
+)
+
+; Also verify saturation region of all 8 MOSFETs across Vcm (0.05 to 1.15 step 0.05) at NN
+printf("--- ICMR Saturation Boundary Check (NN, 27C) ---\n")
+resultsDir("/dev/shm/opamp_work/sim_icmr_sat")
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+delete('analysis)
+analysis('dc ?saveOppoint t)
+foreach(vc '(0.02 0.05 0.08 0.10 0.15 0.20 0.60 0.70 0.75 0.80 0.85 0.90 0.95)
+  desVar("vcm" vc)
+  run()
+  selectResult('dcOpInfo)
+  printf("Vcm=%.2fV: VOUT=%.4fV | reg[M8,M5,M1,M2,M3,M4,M7,M6]=%L,%L,%L,%L,%L,%L,%L,%L\n"
+    vc value(v("VOUT") ?result "dcOp")
+    pv("I0.M8" "region" ?result "dcOpInfo")
+    pv("I0.M5" "region" ?result "dcOpInfo")
+    pv("I0.M1" "region" ?result "dcOpInfo")
+    pv("I0.M2" "region" ?result "dcOpInfo")
+    pv("I0.M3" "region" ?result "dcOpInfo")
+    pv("I0.M4" "region" ?result "dcOpInfo")
+    pv("I0.M7" "region" ?result "dcOpInfo")
+    pv("I0.M6" "region" ?result "dcOpInfo"))
+)
+
+; =======================================================================
+; 2) OPEN-LOOP OUTPUT SWING & TRUE POLE-ZERO (opamp_2stage_swing_tb)
+; =======================================================================
+printf("\n================ 2. OUTPUT SWING & TRUE POLE-ZERO ================\n")
+design("OpAmp_90nm" "opamp_2stage_swing_tb" "schematic")
+resultsDir("/dev/shm/opamp_work/sim_swing_nn")
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+desVar("vdd_val" 1.2)
+desVar("cl_val" 2e-12)
+desVar("vid" 0)
+temp(27)
+delete('analysis)
+analysis('dc ?param "vid" ?start "-5m" ?stop "5m" ?step "20u" ?saveOppoint t)
+run()
+selectResult('dc)
+vo_sw = v("VOUT")
+av_sw = deriv(vo_sw)
+ocnPrint(?output "/dev/shm/opamp_work/swing_nn.txt" vo_sw av_sw ?numberNotation 'scientific)
+vid_bal = cross(vo_sw 0.6 1 "rising")
+printf("Open-Loop DC Swing (NN): Vmin=%.4fV  Vmax=%.4fV  PeakGain=%.2f dB  vid(@VOUT=0.6V)=%.4f mV\n"
+  ymin(vo_sw) ymax(vo_sw) 20*log10(ymax(abs(av_sw))) if(vid_bal vid_bal*1e3 0.0))
+
+; Find Output Swing where open-loop gain >= 50% of peak (-6 dB) and >= 50 dB (316 V/V)
+let((av_pk vol_6db voh_6db vol_50db voh_50db x g v)
+  av_pk = ymax(abs(av_sw))
+  vol_6db = nil voh_6db = nil vol_50db = nil voh_50db = nil
+  x = -5e-3
+  while(x <= 5.001e-3
+    g = abs(value(av_sw x))
+    v = value(vo_sw x)
+    when(g && g >= 0.5*av_pk
+      when(!vol_6db vol_6db = v)
+      voh_6db = v
+    )
+    when(g && g >= 316.23
+      when(!vol_50db vol_50db = v)
+      voh_50db = v
+    )
+    x = x + 20e-6
+  )
+  printf("Output Swing (-6dB gain drop, Av>=%.1f dB): [%.4f V, %.4f V] (span=%.4f V)\n"
+    20*log10(0.5*av_pk) if(vol_6db vol_6db 0.0) if(voh_6db voh_6db 0.0)
+    if(vol_6db && voh_6db (voh_6db - vol_6db) 0.0))
+  printf("Output Swing (Av>=50 dB): [%.4f V, %.4f V] (span=%.4f V)\n"
+    if(vol_50db vol_50db 0.0) if(voh_50db voh_50db 0.0)
+    if(vol_50db && voh_50db (voh_50db - vol_50db) 0.0))
+)
+
+; True Open-Loop Pole-Zero (NO L0/C0!) at exact balanced point vid = vid_bal
+resultsDir("/dev/shm/opamp_work/sim_true_pz")
+desVar("vid" if(vid_bal vid_bal 0.0))
+delete('analysis)
+analysis('dc ?saveOppoint t)
+analysis('ac ?start "1" ?stop "10G" ?dec "25")
+analysis('pz ?p "/VOUT" ?n "/gnd!" ?iprobe "/V1")
+run()
+selectResult('dcOp)
+printf("TRUE_PZ_OP: VOUT=%.4fV\n" value(v("VOUT") ?result "dcOp"))
+selectResult('ac)
+vo_ol = v("VOUT")
+printf("TRUE_OL_AC (no L0/C0): Gain=%.2f dB  UGBW=%.2f MHz  PM=%.2f deg\n"
+  ymax(db20(vo_ol)) cross(db20(vo_ol) 0 1 "falling")/1e6 phaseMargin(vo_ol))
+selectResult('pz)
+printf("--- TRUE OPEN-LOOP PZ SUMMARY ---\n")
+errset(pzSummary())
+
+; =======================================================================
+; 3) CMRR TESTBENCH (opamp_2stage_cmrr_tb) vs Adm (opamp_2stage_psrr_tb)
+; =======================================================================
+printf("\n================ 3. CMRR & 4. PSRR+/PSRR- ================\n")
+; First get Adm(f) from opamp_2stage_psrr_tb (NN, SS, FF)
+design("OpAmp_90nm" "opamp_2stage_psrr_tb" "schematic")
+desVar("vdd_val" 1.2)
+desVar("vcm_val" 0.6)
+desVar("cl_val" 2e-12)
+desVar("ac_vin" 1)
+desVar("ac_vdd" 0)
+desVar("ac_vss" 0)
+temp(27)
+delete('analysis)
+analysis('dc ?saveOppoint t)
+analysis('ac ?start "1" ?stop "1G" ?dec "25")
+
+resultsDir("/dev/shm/opamp_work/sim_adm_NN")
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+run()
+selectResult('ac)
+adm_nn = v("VOUT")
+ocnPrint(?output "/dev/shm/opamp_work/adm_nn.txt" db20(adm_nn) ?numberNotation 'scientific)
+
+; PSRR+ (ac_vdd=1)
+desVar("ac_vin" 0) desVar("ac_vdd" 1) desVar("ac_vss" 0)
+resultsDir("/dev/shm/opamp_work/sim_psrrp_NN")
+run()
+selectResult('ac)
+avdd_nn = v("VOUT")
+ocnPrint(?output "/dev/shm/opamp_work/avdd_nn.txt" db20(avdd_nn) ?numberNotation 'scientific)
+
+; PSRR- (ac_vss=1)
+desVar("ac_vin" 0) desVar("ac_vdd" 0) desVar("ac_vss" 1)
+resultsDir("/dev/shm/opamp_work/sim_psrrm_NN")
+run()
+selectResult('ac)
+avss_nn = v("VOUT")
+ocnPrint(?output "/dev/shm/opamp_work/avss_nn.txt" db20(avss_nn) ?numberNotation 'scientific)
+
+; Print PSRR+ and PSRR- across frequencies
+printf("PSRR+ (NN, dB): 1Hz=%.2f  1kHz=%.2f  100kHz=%.2f  1MHz=%.2f  10MHz=%.2f\n"
+  (value(db20(adm_nn) 1) - value(db20(avdd_nn) 1))
+  (value(db20(adm_nn) 1e3) - value(db20(avdd_nn) 1e3))
+  (value(db20(adm_nn) 100e3) - value(db20(avdd_nn) 100e3))
+  (value(db20(adm_nn) 1e6) - value(db20(avdd_nn) 1e6))
+  (value(db20(adm_nn) 10e6) - value(db20(avdd_nn) 10e6)))
+printf("PSRR- (NN, dB): 1Hz=%.2f  1kHz=%.2f  100kHz=%.2f  1MHz=%.2f  10MHz=%.2f\n"
+  (value(db20(adm_nn) 1) - value(db20(avss_nn) 1))
+  (value(db20(adm_nn) 1e3) - value(db20(avss_nn) 1e3))
+  (value(db20(adm_nn) 100e3) - value(db20(avss_nn) 100e3))
+  (value(db20(adm_nn) 1e6) - value(db20(avss_nn) 1e6))
+  (value(db20(adm_nn) 10e6) - value(db20(avss_nn) 10e6)))
+
+; Also measure PSRR+ and PSRR- at SS and FF (1Hz & 100kHz)
+foreach(crn '("SS" "FF")
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  desVar("ac_vin" 1) desVar("ac_vdd" 0) desVar("ac_vss" 0)
+  resultsDir(sprintf(nil "/dev/shm/opamp_work/sim_adm_%s" crn))
+  run()
+  selectResult('ac)
+  a_dm = v("VOUT")
+  desVar("ac_vin" 0) desVar("ac_vdd" 1) desVar("ac_vss" 0)
+  resultsDir(sprintf(nil "/dev/shm/opamp_work/sim_psrrp_%s" crn))
+  run()
+  selectResult('ac)
+  a_vdd = v("VOUT")
+  desVar("ac_vin" 0) desVar("ac_vdd" 0) desVar("ac_vss" 1)
+  resultsDir(sprintf(nil "/dev/shm/opamp_work/sim_psrrm_%s" crn))
+  run()
+  selectResult('ac)
+  a_vss = v("VOUT")
+  printf("PSRR %s: PSRR+(1Hz)=%.2f dB  PSRR+(100kHz)=%.2f dB | PSRR-(1Hz)=%.2f dB  PSRR-(100kHz)=%.2f dB\n"
+    crn
+    (value(db20(a_dm) 1) - value(db20(a_vdd) 1))
+    (value(db20(a_dm) 100e3) - value(db20(a_vdd) 100e3))
+    (value(db20(a_dm) 1) - value(db20(a_vss) 1))
+    (value(db20(a_dm) 100e3) - value(db20(a_vss) 100e3)))
+)
+
+; Now CMRR from opamp_2stage_cmrr_tb
+design("OpAmp_90nm" "opamp_2stage_cmrr_tb" "schematic")
+desVar("vdd_val" 1.2)
+temp(27)
+delete('analysis)
+analysis('dc ?saveOppoint t)
+analysis('ac ?start "1" ?stop "1G" ?dec "25")
+
+foreach(crn '("NN" "SS" "FF")
+  resultsDir(sprintf(nil "/dev/shm/opamp_work/sim_cmrr_%s" crn))
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  run()
+  selectResult('ac)
+  acm_v = v("VOUT")
+  when(crn == "NN"
+    ocnPrint(?output "/dev/shm/opamp_work/acm_nn.txt" db20(acm_v) ?numberNotation 'scientific)
+    printf("CMRR (NN, dB): 1Hz=%.2f  1kHz=%.2f  100kHz=%.2f  1MHz=%.2f  10MHz=%.2f\n"
+      (value(db20(adm_nn) 1) - value(db20(acm_v) 1))
+      (value(db20(adm_nn) 1e3) - value(db20(acm_v) 1e3))
+      (value(db20(adm_nn) 100e3) - value(db20(acm_v) 100e3))
+      (value(db20(adm_nn) 1e6) - value(db20(acm_v) 1e6))
+      (value(db20(adm_nn) 10e6) - value(db20(acm_v) 10e6)))
+  )
+  when(crn != "NN"
+    openResults(sprintf(nil "/dev/shm/opamp_work/sim_adm_%s" crn))
+    selectResult('ac)
+    a_dm_c = v("VOUT")
+    printf("CMRR (%s, dB): 1Hz=%.2f  100kHz=%.2f  1MHz=%.2f\n"
+      crn
+      (value(db20(a_dm_c) 1) - value(db20(acm_v) 1))
+      (value(db20(a_dm_c) 100e3) - value(db20(acm_v) 100e3))
+      (value(db20(a_dm_c) 1e6) - value(db20(acm_v) 1e6)))
+  )
+)
+
+; =======================================================================
+; 5) LOAD CAPACITANCE SWEEP (CL = 0.5p, 1p, 2p, 5p, 10p @ NN, 27C, 1.2V)
+; =======================================================================
+printf("\n================ 5. LOAD CAPACITANCE SWEEP ================\n")
+design("OpAmp_90nm" "opamp_2stage_psrr_tb" "schematic")
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+desVar("vdd_val" 1.2)
+desVar("vcm_val" 0.6)
+desVar("ac_vin" 1)
+desVar("ac_vdd" 0)
+desVar("ac_vss" 0)
+temp(27)
+delete('analysis)
+analysis('dc ?saveOppoint t)
+analysis('ac ?start "1" ?stop "10G" ?dec "25")
+
+foreach(cl_item '(("0.5p" 0.5e-12) ("1p" 1e-12) ("2p" 2e-12) ("5p" 5e-12) ("10p" 10e-12))
+  cl_lbl = car(cl_item)
+  cl_num = cadr(cl_item)
+  desVar("cl_val" cl_num)
+  resultsDir(sprintf(nil "/dev/shm/opamp_work/sim_cl_%s" cl_lbl))
+  run()
+  selectResult('ac)
+  vo_cl = v("VOUT")
+  printf("CL=%-4s: Gain=%.2f dB  UGBW=%.2f MHz  PM=%.2f deg  GM=%.2f dB\n"
+    cl_lbl ymax(db20(vo_cl)) cross(db20(vo_cl) 0 1 "falling")/1e6 phaseMargin(vo_cl) gainMargin(vo_cl))
+  ocnPrint(?output sprintf(nil "/dev/shm/opamp_work/cl_%s.txt" cl_lbl)
+    db20(vo_cl) phaseDegUnwrapped(vo_cl) ?numberNotation 'scientific)
+)
+
+; =======================================================================
+; 6) EXTENDED PVT CORNER MATRIX (Process x Voltage x Temp)
+; =======================================================================
+printf("\n================ 6. EXTENDED PVT MATRIX ================\n")
+desVar("cl_val" 2e-12)
+desVar("ac_vin" 1)
+desVar("ac_vdd" 0)
+desVar("ac_vss" 0)
+
+pvt_list = list(
+  list("NN_1.2V_27C"   "NN" 1.20 0.60  27)
+  list("SS_1.2V_27C"   "SS" 1.20 0.60  27)
+  list("FF_1.2V_27C"   "FF" 1.20 0.60  27)
+  list("SF_1.2V_27C"   "SF" 1.20 0.60  27)
+  list("FS_1.2V_27C"   "FS" 1.20 0.60  27)
+  list("NN_1.2V_-40C"  "NN" 1.20 0.60 -40)
+  list("NN_1.2V_85C"   "NN" 1.20 0.60  85)
+  list("NN_1.08V_27C"  "NN" 1.08 0.54  27)
+  list("NN_1.32V_27C"  "NN" 1.32 0.66  27)
+  list("SS_1.08V_85C"  "SS" 1.08 0.54  85)
+  list("SS_1.08V_-40C" "SS" 1.08 0.54 -40)
+  list("FF_1.32V_-40C" "FF" 1.32 0.66 -40)
+  list("FF_1.32V_85C"  "FF" 1.32 0.66  85)
+)
+
+foreach(p pvt_list
+  lbl = nth(0 p) crn = nth(1 p) vdd = nth(2 p) vcm = nth(3 p) tmp = nth(4 p)
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  desVar("vdd_val" vdd)
+  desVar("vcm_val" vcm)
+  temp(tmp)
+  resultsDir(sprintf(nil "/dev/shm/opamp_work/sim_pvt_%s" lbl))
+  run()
+  selectResult('dcOp)
+  idd = abs(i("V_VDD:p" ?result "dcOp"))
+  pwr = idd * vdd
+  selectResult('dcOpInfo)
+  sat_cnt = 0
+  foreach(m '("I0.M8" "I0.M5" "I0.M1" "I0.M2" "I0.M3" "I0.M4" "I0.M7" "I0.M6")
+    when(pv(m "region" ?result "dcOpInfo") == 2 sat_cnt = sat_cnt + 1)
+  )
+  selectResult('ac)
+  vo_p = v("VOUT")
+  printf("PVT %-14s: Gain=%5.2f dB | UGBW=%5.2f MHz | PM=%5.2f deg | GM=%6.2f dB | IDD=%6.2f uA | P=%6.2f uW | Sat=%d/8\n"
+    lbl ymax(db20(vo_p)) cross(db20(vo_p) 0 1 "falling")/1e6 phaseMargin(vo_p) gainMargin(vo_p) idd*1e6 pwr*1e6 sat_cnt)
+)
+
+; =======================================================================
+; 7) TRANSIENT LARGE-SIGNAL CORNERS (NN, SS, FF, SF, FS)
+; =======================================================================
+printf("\n================ 7. TRANSIENT CORNERS (0.4V <-> 0.8V) ================\n")
+design("OpAmp_90nm" "opamp_2stage_tran_tb" "schematic")
+temp(27)
+delete('analysis)
+analysis('tran ?stop "2u")
+
+foreach(crn '("NN" "SS" "FF" "SF" "FS")
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  resultsDir(sprintf(nil "/dev/shm/opamp_work/sim_tran_%s" crn))
+  run()
+  selectResult('tran)
+  vt = v("VOUT")
+  vt_r = clip(vt 200n 1.1u)
+  vt_f = clip(vt 1.2u 1.99u)
+  os_p = (ymax(vt_r) - 0.8) / 0.4 * 100.0
+  us_n = (0.4 - ymin(vt_f)) / 0.4 * 100.0
+  sr_p = slewRate(vt 0.4 nil 0.8 nil 10 90) / 1e6
+  sr_n = abs(slewRate(vt 0.8 nil 0.4 nil 10 90)) / 1e6
+  ; 1% settling time (+/- 4mV) and 0.1% (+/- 0.4mV) on rising edge
+  tr_1p_hi = cross(vt_r 0.804 0 "falling")
+  tr_1p_lo = cross(vt_r 0.796 0 "rising")
+  ts_r1 = max(if(tr_1p_hi (tr_1p_hi - 200e-9)*1e9 0.0) if(tr_1p_lo (tr_1p_lo - 200e-9)*1e9 0.0))
+  tf_1p_lo = cross(vt_f 0.396 0 "rising")
+  tf_1p_hi = cross(vt_f 0.404 0 "falling")
+  ts_f1 = max(if(tf_1p_lo (tf_1p_lo - 1.2e-6)*1e9 0.0) if(tf_1p_hi (tf_1p_hi - 1.2e-6)*1e9 0.0))
+  printf("TRAN %s: SR+=%5.2f V/us | SR-=%5.2f V/us | OS+=%5.2f%% | US-=%5.2f%% | ts1%%_rise=%5.1f ns | ts1%%_fall=%5.1f ns\n"
+    crn sr_p sr_n os_p us_n ts_r1 ts_f1)
+  when(crn == "SS" || crn == "FF"
+    ocnPrint(?output sprintf(nil "/dev/shm/opamp_work/tran_%s.txt" crn) v("VINP") vt ?numberNotation 'scientific)
+  )
+)
+
+printf("\nALL_DETAILED_SIMS_COMPLETE\n")
+exit()

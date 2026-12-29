@@ -1,0 +1,12 @@
+; Export exact Spectre AC (NN/SS/FF) and Transient waveforms to plain text files
+foreach(crn '("NN" "SS" "FF")
+  openResults(sprintf(nil "/tmp/opamp_fixed_%s" crn))
+  selectResult('ac)
+  vo = v("VOUT")
+  ocnPrint(?output sprintf(nil "/tmp/ac_%s.txt" crn) db20(vo) phaseDegUnwrapped(vo) ?numberNotation 'scientific)
+)
+openResults("/tmp/opamp_fixed_tran")
+selectResult('tran)
+ocnPrint(?output "/tmp/tran_nn.txt" v("VINP") v("VOUT") ?numberNotation 'scientific)
+printf("EXPORT_DONE\n")
+exit()

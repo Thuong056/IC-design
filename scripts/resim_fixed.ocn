@@ -1,0 +1,71 @@
+; Re-simulate after fixing ad/as/pd/ps and V0 acm, across NN/SS/FF + full metrics
+simulator('spectre)
+design("OpAmp_90nm" "opamp_2stage_tb" "schematic")
+resultsDir("/tmp/opamp_fixed_NN")
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+analysis('dc ?saveOppoint t)
+analysis('ac ?start "1" ?stop "10G" ?dec "25")
+temp(27)
+run()
+
+selectResult('dcOpInfo)
+printf("=== FIXED MOSFET OPERATING POINTS (NN, 27C) ===\n")
+foreach(m '("I0.M8" "I0.M5" "I0.M1" "I0.M2" "I0.M3" "I0.M4" "I0.M7" "I0.M6")
+  printf("%-6s reg=%L ID=%7.2fuA VGS=%6.3fV VDS=%6.3fV VDSAT=%6.3fV gm=%6.1fuS\n"
+    m
+    pv(m "region" ?result "dcOpInfo")
+    pv(m "id" ?result "dcOpInfo")*1e6
+    pv(m "vgs" ?result "dcOpInfo")
+    pv(m "vds" ?result "dcOpInfo")
+    pv(m "vdsat" ?result "dcOpInfo")
+    pv(m "gm" ?result "dcOpInfo")*1e6)
+)
+selectResult('dcOp)
+printf("DC: VOUT=%.4fV N1=%.4fV N2=%.4fV VTAIL=%.4fV IBIAS=%.4fV IDD=%.2fuA P=%.2fuW\n"
+  value(v("VOUT") ?result "dcOp")
+  value(v("I0.N1") ?result "dcOp")
+  value(v("I0.N2") ?result "dcOp")
+  value(v("I0.VTAIL") ?result "dcOp")
+  value(v("IBIAS") ?result "dcOp")
+  abs(i("V0:p" ?result "dcOp"))*1e6
+  abs(i("V0:p" ?result "dcOp"))*1.2*1e6)
+
+selectResult('ac)
+vo = v("VOUT")
+printf("FIXED_CORNER NN: Gain=%.2f dB  UGBW=%.2f MHz  PM=%.2f deg  GM=%.2f dB\n"
+  ymax(db20(vo)) cross(db20(vo) 0 1 "falling")/1e6 phaseMargin(vo) gainMargin(vo))
+
+foreach(crn '("SS" "FF")
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  resultsDir(sprintf(nil "/tmp/opamp_fixed_%s" crn))
+  run()
+  selectResult('ac)
+  vo = v("VOUT")
+  printf("FIXED_CORNER %s: Gain=%.2f dB  UGBW=%.2f MHz  PM=%.2f deg  GM=%.2f dB\n"
+    crn ymax(db20(vo)) cross(db20(vo) 0 1 "falling")/1e6 phaseMargin(vo) gainMargin(vo))
+)
+
+; Transient unity-gain step response (0.4V -> 0.8V -> 0.4V)
+design("OpAmp_90nm" "opamp_2stage_tran_tb" "schematic")
+resultsDir("/tmp/opamp_fixed_tran")
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+analysis('tran ?stop "2u")
+temp(27)
+run()
+selectResult('tran)
+vt = v("VOUT")
+; Measure 1% settling time manually using cross/clip on rising edge (200n..1.1u)
+vt_rise = clip(vt 200n 1.1u)
+printf("=== FIXED TRANSIENT (NN, 27C) ===\n")
+printf("Steady: V(150n)=%.4fV  V(1.0u)=%.4fV  V(1.9u)=%.4fV\n" value(vt 150n) value(vt 1.0u) value(vt 1.9u))
+printf("Swing:  Vmin=%.4fV  Vmax=%.4fV  Overshoot=%.2f%%\n" ymin(vt) ymax(vt) (ymax(vt)-0.8)/0.4*100.0)
+printf("Slew:   SR+ = %.2f V/us   SR- = %.2f V/us\n"
+  slewRate(vt 0.4 nil 0.8 nil 10 90)/1e6
+  abs(slewRate(vt 0.8 nil 0.4 nil 10 90))/1e6)
+; Last time outside [0.796, 0.804] on rising edge
+t_hi = cross(vt_rise 0.804 0 "falling")
+t_lo = cross(vt_rise 0.796 0 "rising")
+printf("SettlingTime(1%%, rising): t_lo=%L  t_hi=%L\n"
+  if(t_lo then (t_lo - 200e-9)*1e9 else nil)
+  if(t_hi then (t_hi - 200e-9)*1e9 else nil))
+exit()

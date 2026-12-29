@@ -1,0 +1,82 @@
+simulator('spectre)
+design("OpAmp_90nm" "opamp_2stage_tb" "schematic")
+resultsDir("/tmp/opamp_sizing_extract")
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+analysis('dc ?saveOppoint t)
+analysis('ac ?start "1" ?stop "10G" ?dec "25")
+analysis('pz ?p "/VOUT" ?n "/gnd!" ?iprobe "/V1")
+analysis('noise ?start "1" ?stop "100M" ?dec "25" ?p "/VOUT" ?n "/gnd!" ?iprobe "/V1")
+temp(27)
+run()
+
+selectResult('dcOpInfo)
+printf("=== DETAILED SMALL-SIGNAL & TECH PARAMS (NN, 27C, VDD=1.2V) ===\n")
+printf("%-6s %-3s %-8s %-7s %-7s %-7s %-7s %-8s %-8s %-8s %-7s %-7s %-9s %-8s\n"
+  "Inst" "Reg" "ID(uA)" "VGS" "VDS" "VTH" "VDSAT" "gm(uS)" "gds(uS)" "ro(k)" "gmro" "gm/ID" "beta(u)" "cgg(f)")
+foreach(m '("I0.M8" "I0.M5" "I0.M1" "I0.M2" "I0.M3" "I0.M4" "I0.M7" "I0.M6")
+  id    = pv(m "id" ?result "dcOpInfo")
+  vgs   = pv(m "vgs" ?result "dcOpInfo")
+  vds   = pv(m "vds" ?result "dcOpInfo")
+  vth   = pv(m "vth" ?result "dcOpInfo")
+  vdsat = pv(m "vdsat" ?result "dcOpInfo")
+  gm    = pv(m "gm" ?result "dcOpInfo")
+  gds   = pv(m "gds" ?result "dcOpInfo")
+  gmb   = pv(m "gmbs" ?result "dcOpInfo")
+  beta  = pv(m "betaeff" ?result "dcOpInfo")
+  cgg   = pv(m "cgg" ?result "dcOpInfo")
+  cgs   = pv(m "cgs" ?result "dcOpInfo")
+  cgd   = pv(m "cgd" ?result "dcOpInfo")
+  cdb   = pv(m "cdb" ?result "dcOpInfo")
+  csb   = pv(m "csb" ?result "dcOpInfo")
+  cjd   = pv(m "cjd" ?result "dcOpInfo")
+  cjs   = pv(m "cjs" ?result "dcOpInfo")
+  reg   = pv(m "region" ?result "dcOpInfo")
+  ro    = if(gds && gds != 0 then 1.0/gds else 0.0)
+  gmro  = if(gm && gds && gds != 0 then gm/gds else 0.0)
+  gmid  = if(gm && id && id != 0 then gm/abs(id) else 0.0)
+  printf("%-6s %-3L %8.2f %7.4f %7.4f %7.4f %7.4f %8.2f %8.3f %8.2f %7.2f %7.2f %9.1f %8.2f\n"
+    m reg id*1e6 vgs vds vth vdsat gm*1e6 gds*1e6 ro*1e-3 gmro gmid
+    if(beta then beta*1e6 else 0.0) if(cgg then cgg*1e15 else 0.0))
+  printf("       CAPS(fF): cgs=%.2f cgd=%.2f cdb=%.2f csb=%.2f cjd=%.2f cjs=%.2f gmbs=%.2fuS\n"
+    if(cgs then abs(cgs)*1e15 else 0.0)
+    if(cgd then abs(cgd)*1e15 else 0.0)
+    if(cdb then abs(cdb)*1e15 else 0.0)
+    if(csb then abs(csb)*1e15 else 0.0)
+    if(cjd then abs(cjd)*1e15 else 0.0)
+    if(cjs then abs(cjs)*1e15 else 0.0)
+    if(gmb then gmb*1e6 else 0.0))
+)
+
+printf("=== PASSIVES ===\n")
+printf("Cc_c = %L  Rz_r = %L\n" pv("I0.Cc" "c" ?result "dcOpInfo") pv("I0.Rz" "r" ?result "dcOpInfo"))
+
+printf("=== POLE-ZERO RESULTS ===\n")
+selectResult('pz)
+errset(pzSummary())
+
+printf("=== NOISE RESULTS (1Hz - 100MHz) ===\n")
+selectResult('noise)
+inNoise = getData("in" ?result "noise")
+outNoise = getData("out" ?result "noise")
+printf("Input-referred noise (nV/rtHz): 10Hz=%.2f  100Hz=%.2f  1kHz=%.2f  10kHz=%.2f  100kHz=%.2f  1MHz=%.2f  10MHz=%.2f\n"
+  value(inNoise 10)*1e9
+  value(inNoise 100)*1e9
+  value(inNoise 1e3)*1e9
+  value(inNoise 10e3)*1e9
+  value(inNoise 100e3)*1e9
+  value(inNoise 1e6)*1e9
+  value(inNoise 10e6)*1e9)
+rms_in_10_10M = sqrt(integ(inNoise**2 10 10e6))
+rms_in_1_100M = sqrt(integ(inNoise**2 1 100e6))
+rms_out_10_10M = sqrt(integ(outNoise**2 10 10e6))
+printf("Integrated Input-Referred RMS Noise: [10Hz-10MHz]=%.2f uVrms  [1Hz-100MHz]=%.2f uVrms\n"
+  rms_in_10_10M*1e6 rms_in_1_100M*1e6)
+printf("Integrated Output RMS Noise [10Hz-10MHz]=%.2f mVrms\n" rms_out_10_10M*1e3)
+ocnPrint(?output "/tmp/noise_nn.txt" inNoise outNoise ?numberNotation 'scientific)
+printf("--- Noise Summary Spot @ 1kHz ---\n")
+errset(noiseSummary('spot ?frequency 1e3 ?truncateType 'byNumber ?truncateData 12 ?noiseUnit "V^2/Hz" ?result "noise"))
+printf("--- Noise Summary Spot @ 1MHz ---\n")
+errset(noiseSummary('spot ?frequency 1e6 ?truncateType 'byNumber ?truncateData 12 ?noiseUnit "V^2/Hz" ?result "noise"))
+printf("--- Noise Summary Integrated 10Hz - 10MHz ---\n")
+errset(noiseSummary('integrated ?from 10 ?to 10e6 ?truncateType 'byNumber ?truncateData 12 ?noiseUnit "V" ?result "noise"))
+exit()
