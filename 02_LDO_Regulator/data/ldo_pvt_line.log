@@ -1,0 +1,1727 @@
+COPYRIGHT © 1992-2012  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+          © 1992-2012  UNIX SYSTEMS Laboratories INC.,
+                         Reproduced with permission.
+
+This Cadence Design Systems program and online documentation are
+proprietary/confidential information and may be disclosed/used only
+as authorized in a license agreement controlling such use and disclosure.
+
+          RESTRICTED RIGHTS NOTICE (SHORT FORM)
+Use/reproduction/disclosure is subject to restriction
+set forth at FAR 1252.227-19 or its equivalent.
+Loading geView.cxt 
+Loading menuBuilder.cxt 
+Loading schView.cxt 
+Loading selectSv.cxt 
+Loading LVS.cxt 
+Loading layerProc.cxt 
+Loading xlUI.cxt 
+Loading auCore.cxt 
+Loading dcm.cxt 
+Loading vhdl.cxt 
+Loading seismic.cxt 
+Loading ci.cxt 
+Loading ams.cxt 
+Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.00s.
+*WARNING* LIB avTech from File /home/buet/Desktop/AT/cds.lib Line 5 redefines
+LIB avTech from File /home/buet/cadence/IC615/share/cdssetup/cds.lib
+Insert UNDEFINE avTech
+before DEFINE avTech
+    in /home/buet/Desktop/AT/cds.lib
+Or remove or comment out DEFINE avTech
+    in /home/buet/cadence/IC615/share/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* The directory: '/home/buet/homelib' does not exist
+	but was defined in libFile '/home/buet/cadence/IC615/share/cdssetup/cds.lib' for Lib 'homelib'.
+*WARNING* The directory: '/home/buet/almahmud' does not exist
+	but was defined in libFile '/home/buet/cadence/IC615/share/cdssetup/cds.lib' for Lib 'almahmud'.
+> Loading oasis.cxt 
+Loading awv.cxt 
+Loading analog.cxt 
+Loading asimenv.cxt 
+Loading spectrei.cxt 
+Loading relXpert.cxt 
+spectre
+> > > 
+================ A. LINE REG & DROPOUT (NN/SS/FF @10mA) ================
+t
+> *WARNING* LIB avTech from File /home/buet/Desktop/AT/cds.lib Line 5 redefines
+LIB avTech from File /home/buet/cadence/IC615/share/cdssetup/cds.lib
+Insert UNDEFINE avTech
+before DEFINE avTech
+    in /home/buet/Desktop/AT/cds.lib
+Or remove or comment out DEFINE avTech
+    in /home/buet/cadence/IC615/share/cdssetup/cds.lib
+to suppress this warning message.
+*WARNING* The directory: '/home/buet/homelib' does not exist
+	but was defined in libFile '/home/buet/cadence/IC615/share/cdssetup/cds.lib' for Lib 'homelib'.
+*WARNING* The directory: '/home/buet/almahmud' does not exist
+	but was defined in libFile '/home/buet/cadence/IC615/share/cdssetup/cds.lib' for Lib 'almahmud'.
+Loading gpdk090/libInit.il ...
+	Loading gpdk090/loadCxt.ile ... done!
+	Loading context 'gpdk090' from library 'gpdk090' ... done!
+	Loading context 'pdkUtils' from library 'gpdk090' ... done!
+	Loading gpdk090/display.drf ... done!
+	Loading gpdk090/gpdk090_customFilter.il ... done!
+	Loading gpdk090/.simrc ... done!
+	Loading gpdk090/libInitCustomExit.il ... 	Loading Environment Settings ...
+*WARNING* envSetVal: Can't set the value of variable 'extractVerifySubstrate',
+	in tool[.partition] 'layout' - it has not been registered.
+	Loading Model Management File ...
+Loading hspiceD.cxt 
+Loading spectreinl.cxt 
+Loading UltraSim.cxt 
+Loading msgHandler.cxt 
+Loading AMSOSS.cxt 
+Loading AMS.cxt 
+	Loading gpdk090/gpdk090_PDKRegistrations.il ... done!
+
+  *************************************************************           
+  *              Cadence Design Systems, Inc.                 *           
+  *                                                           *           
+  *                    Generic 90nm PDK                       *           
+  *                        (gpdk090)                          *           
+  *                                                           *           
+  *************************************************************           
+	
+
+	Version : 4.6
+
+	Build date: 10-FEB-2011
+
+done!
+Loaded gpdk090/libInit.il successfully!
+(OpAmp_90nm ldo_90nm_dc_tb schematic)
+> "1.2"
+> "0.6"
+> "0.01"
+> "1e-06"
+> "1.0"
+> "27"
+> > Loading par.cxt 
+Loading socket.cxt 
+Loading alvs.cxt 
+Delete psf data in /dev/shm/ldo_work/sim_line_NN/psf.
+Loading simui.cxt 
+Loading seCore.cxt 
+Begin Incremental Netlisting Dec 29 22:44:57 2026
+Loading adexl.cxt 
+End netlisting Dec 29 22:44:58 2026
+
+	The netlist is up to date.
+	Time taken to compare the design with netlist:   1.0s
+Loading devCheck.cxt 
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 12.1.0.347.isr3 32bit -- 10 Jan 2013
+Copyright (C) 1989-2012 Cadence Design Systems, Inc. All rights reserved
+        worldwide. Cadence, Virtuoso and Spectre are registered trademarks of
+        Cadence Design Systems, Inc. All others are the property of their
+        respective holders.
+
+Protected by U.S. Patents: 
+        5,610,847; 5,790,436; 5,812,431; 5,859,785; 5,949,992; 5,987,238; 
+        6,088,523; 6,101,323; 6,151,698; 6,181,754; 6,260,176; 6,278,964; 
+        6,349,272; 6,374,390; 6,493,849; 6,504,885; 6,618,837; 6,636,839; 
+        6,778,025; 6,832,358; 6,851,097; 6,928,626; 7,024,652; 7,035,782; 
+        7,085,700; 7,143,021; 7,493,240; 7,571,401.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA
+        Security, Inc.
+
+User: buet   Host: cadence   HostID: 7F0100   PID: 20304
+Memory  available: 693.4323 MB  physical: 6.0956 GB
+CPU Type: 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz
+          Processor PhysicalID CoreID Frequency
+              0         0        0     2688.0
+              1         0        1     2688.0
+
+
+Simulating `input.scs' on cadence at 10:44:58 PM, Tue Dec 29, 2026 (process id:
+        20304).
+Current working directory:
+        /home/buet/simulation/ldo_90nm_dc_tb/spectre/schematic/netlist.
+Reading file: 
+        /home/buet/simulation/ldo_90nm_dc_tb/spectre/schematic/netlist/input.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_resistor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/resd_va.va
+Reading link: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/rnoise_va.va
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_capacitor.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
+
+Time for NDB Parsing: CPU = 259.96 ms, elapsed = 244.113 ms.
+Time accumulated: CPU = 259.96 ms, elapsed = 244.113 ms.
+Peak resident memory used = 32.2 Mbytes.
+
+
+Time for Elaboration: CPU = 16.997 ms, elapsed = 16.372 ms.
+Time accumulated: CPU = 276.957 ms, elapsed = 260.589 ms.
+Peak resident memory used = 34.8 Mbytes.
+
+
+Time for EDB Visiting: CPU = 1 ms, elapsed = 1.06406 ms.
+Time accumulated: CPU = 277.957 ms, elapsed = 261.861 ms.
+Peak resident memory used = 35.2 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): I0.MPASS: `Rds' = 976.22 nOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M8: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M5: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M7: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M1: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+Circuit inventory:
+              nodes 13
+            bsim3v3 9     
+          capacitor 2     
+            isource 2     
+            phy_res 4     
+           resistor 2     
+            vsource 2     
+
+
+Notice from spectre.
+    5 warnings suppressed.
+
+
+Time for parsing: CPU = 1.999 ms, elapsed = 2.65813 ms.
+Time accumulated: CPU = 279.956 ms, elapsed = 264.645 ms.
+Peak resident memory used = 36 Mbytes.
+
+Entering remote command mode using MPSC service (spectre, ipi, v0.0,
+        spectre0_20184_1, ).
+Spectre Control Language log file is `input.scllog'.
+simulate...
+
+******************
+DC Analysis `dcOp'
+******************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+Convergence achieved in 7 iterations.
+Total time required for dc analysis `dcOp': CPU = 3 ms, elapsed = 3.21507 ms.
+Time accumulated: CPU = 285.956 ms, elapsed = 1.3087 s.
+Peak resident memory used = 36.8 Mbytes.
+
+dcOpInfo: writing operating point information to rawfile.
+
+*********************************************
+DC Analysis `dc': vin_val = (800e-03 -> 1.35)
+*********************************************
+
+Warning from spectre during DC analysis `dc'.
+    WARNING (CMI-2477): I0.MPASS: `Rds' = 976.22 nOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M8: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M5: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M7: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M1: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+    dc: vin_val = 815e-03     (2.73 %), step = 5e-03        (909 m%)
+    dc: vin_val = 820e-03     (3.64 %), step = 5e-03        (909 m%)
+    dc: vin_val = 825e-03     (4.55 %), step = 5e-03        (909 m%)
+    dc: vin_val = 830e-03     (5.45 %), step = 5e-03        (909 m%)
+    dc: vin_val = 835e-03     (6.36 %), step = 5e-03        (909 m%)
+    dc: vin_val = 840e-03     (7.27 %), step = 5e-03        (909 m%)
+    dc: vin_val = 845e-03     (8.18 %), step = 5e-03        (909 m%)
+    dc: vin_val = 850e-03     (9.09 %), step = 5e-03        (909 m%)
+    dc: vin_val = 855e-03       (10 %), step = 5e-03        (909 m%)
+    dc: vin_val = 860e-03     (10.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 865e-03     (11.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 870e-03     (12.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 875e-03     (13.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 880e-03     (14.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 885e-03     (15.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 890e-03     (16.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 895e-03     (17.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 900e-03     (18.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 905e-03     (19.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 910e-03       (20 %), step = 5e-03        (909 m%)
+    dc: vin_val = 915e-03     (20.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 920e-03     (21.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 925e-03     (22.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 930e-03     (23.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 935e-03     (24.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 940e-03     (25.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 945e-03     (26.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 950e-03     (27.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 955e-03     (28.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 960e-03     (29.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 965e-03       (30 %), step = 5e-03        (909 m%)
+    dc: vin_val = 970e-03     (30.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 975e-03     (31.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 980e-03     (32.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 985e-03     (33.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 990e-03     (34.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 995e-03     (35.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1           (36.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.005       (37.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.01        (38.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.015       (39.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.02          (40 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.025       (40.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.03        (41.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.035       (42.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.04        (43.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.045       (44.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.05        (45.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.055       (46.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.06        (47.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.065       (48.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.07        (49.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.075         (50 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.08        (50.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.085       (51.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.09        (52.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.095       (53.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.1         (54.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.105       (55.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.11        (56.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.115       (57.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.12        (58.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.125       (59.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.13          (60 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.135       (60.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.14        (61.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.145       (62.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.15        (63.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.155       (64.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.16        (65.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.165       (66.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.17        (67.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.175       (68.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.18        (69.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.185         (70 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.19        (70.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.195       (71.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.2         (72.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.205       (73.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.21        (74.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.215       (75.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.22        (76.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.225       (77.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.23        (78.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.235       (79.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.24          (80 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.245       (80.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.25        (81.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.255       (82.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.26        (83.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.265       (84.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.27        (85.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.275       (86.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.28        (87.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.285       (88.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.29        (89.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.295         (90 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.3         (90.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.305       (91.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.31        (92.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.315       (93.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.32        (94.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.325       (95.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.33        (96.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.335       (97.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.34        (98.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.345       (99.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.35         (100 %), step = 5e-03        (909 m%)
+Total time required for dc analysis `dc': CPU = 103.985 ms, elapsed = 103.132
+        ms.
+Time accumulated: CPU = 393.94 ms, elapsed = 1.41827 s.
+Peak resident memory used = 37.2 Mbytes.
+
+
+Notice from spectre.
+    550 warnings suppressed.
+Warning from spectre.
+    WARNING (CMI-2477): I0.MPASS: `Rds' = 976.22 nOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M8: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M5: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M7: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M1: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+        Further occurrences of this warning will be suppressed.
+
+modelParameter: writing model parameter values to rawfile.
+element: writing instance parameter values to rawfile.
+outputParameter: writing output parameter values to rawfile.
+designParamVals: writing netlist parameters to rawfile.
+primitives: writing primitives to rawfile.
+subckts: writing subcircuits to rawfile.
+INFO (ADE-3071): Simulation completed successfully.
+reading simulation data...
+Loading viva.cxt 
+      ...successful.
+LINE_REG NN @10mA: V(1.10)=0.89982V V(1.20)=0.90006V V(1.32)=0.90026V | LineReg=2.016 mV/V | Vdo(-1pct)=79.7 mV Vdo(-2pct)=79.1 mV
+Delete psf data in /dev/shm/ldo_work/sim_line_SS/psf.
+Begin Incremental Netlisting Dec 29 22:45:01 2026
+End netlisting Dec 29 22:45:01 2026
+
+	The netlist is up to date.
+	Time taken to compare the design with netlist:   0.0s
+
+Aggregate audit (10:45:02 PM, Tue Dec 29, 2026):
+Time used: CPU = 432 ms, elapsed = 4.59 s, util. = 9.41%.
+Time spent in licensing: elapsed = 206 ms.
+Peak memory used = 37.4 Mbytes.
+Simulation started at: 10:44:58 PM, Tue Dec 29, 2026, ended at: 10:45:02 PM,
+        Tue Dec 29, 2026, with elapsed time (wall clock): 4.59 s.
+spectre completes with 0 errors, 15 warnings, and 2 notices.
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 12.1.0.347.isr3 32bit -- 10 Jan 2013
+Copyright (C) 1989-2012 Cadence Design Systems, Inc. All rights reserved
+        worldwide. Cadence, Virtuoso and Spectre are registered trademarks of
+        Cadence Design Systems, Inc. All others are the property of their
+        respective holders.
+
+Protected by U.S. Patents: 
+        5,610,847; 5,790,436; 5,812,431; 5,859,785; 5,949,992; 5,987,238; 
+        6,088,523; 6,101,323; 6,151,698; 6,181,754; 6,260,176; 6,278,964; 
+        6,349,272; 6,374,390; 6,493,849; 6,504,885; 6,618,837; 6,636,839; 
+        6,778,025; 6,832,358; 6,851,097; 6,928,626; 7,024,652; 7,035,782; 
+        7,085,700; 7,143,021; 7,493,240; 7,571,401.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA
+        Security, Inc.
+
+User: buet   Host: cadence   HostID: 7F0100   PID: 20349
+Memory  available: 691.9004 MB  physical: 6.0956 GB
+CPU Type: 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz
+          Processor PhysicalID CoreID Frequency
+              0         0        0     2688.0
+              1         0        1     2688.0
+
+
+Simulating `input.scs' on cadence at 10:45:03 PM, Tue Dec 29, 2026 (process id:
+        20349).
+Current working directory:
+        /home/buet/simulation/ldo_90nm_dc_tb/spectre/schematic/netlist.
+Reading file: 
+        /home/buet/simulation/ldo_90nm_dc_tb/spectre/schematic/netlist/input.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_resistor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/resd_va.va
+Reading link: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/rnoise_va.va
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_capacitor.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
+
+Time for NDB Parsing: CPU = 367.943 ms, elapsed = 343.526 ms.
+Time accumulated: CPU = 367.943 ms, elapsed = 343.526 ms.
+Peak resident memory used = 32.2 Mbytes.
+
+
+Time for Elaboration: CPU = 41.994 ms, elapsed = 42.1312 ms.
+Time accumulated: CPU = 411.936 ms, elapsed = 386.228 ms.
+Peak resident memory used = 34.8 Mbytes.
+
+
+Time for EDB Visiting: CPU = 7.999 ms, elapsed = 6.2511 ms.
+Time accumulated: CPU = 420.935 ms, elapsed = 395.441 ms.
+Peak resident memory used = 35.2 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): I0.MPASS: `Rds' = 976.342 nOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M8: `Rds' = 3.92157 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M5: `Rds' = 3.92157 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M7: `Rds' = 3.92157 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M1: `Rds' = 3.92157 uOhm is less than 0.001.
+        Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+Circuit inventory:
+              nodes 13
+            bsim3v3 9     
+          capacitor 2     
+            isource 2     
+            phy_res 4     
+           resistor 2     
+            vsource 2     
+
+
+Notice from spectre.
+    5 warnings suppressed.
+
+
+Time for parsing: CPU = 5.999 ms, elapsed = 7.81894 ms.
+Time accumulated: CPU = 426.934 ms, elapsed = 403.749 ms.
+Peak resident memory used = 36 Mbytes.
+
+Entering remote command mode using MPSC service (spectre, ipi, v0.0,
+        spectre0_20184_2, ).
+Spectre Control Language log file is `input.scllog'.
+simulate...
+
+******************
+DC Analysis `dcOp'
+******************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+Convergence achieved in 7 iterations.
+Total time required for dc analysis `dcOp': CPU = 2 ms, elapsed = 2.50101 ms.
+Time accumulated: CPU = 430.934 ms, elapsed = 1.43999 s.
+Peak resident memory used = 36.8 Mbytes.
+
+dcOpInfo: writing operating point information to rawfile.
+
+*********************************************
+DC Analysis `dc': vin_val = (800e-03 -> 1.35)
+*********************************************
+
+Warning from spectre during DC analysis `dc'.
+    WARNING (CMI-2477): I0.MPASS: `Rds' = 976.342 nOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M8: `Rds' = 3.92157 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M5: `Rds' = 3.92157 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M7: `Rds' = 3.92157 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M1: `Rds' = 3.92157 uOhm is less than 0.001.
+        Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+    dc: vin_val = 815e-03     (2.73 %), step = 5e-03        (909 m%)
+    dc: vin_val = 820e-03     (3.64 %), step = 5e-03        (909 m%)
+    dc: vin_val = 825e-03     (4.55 %), step = 5e-03        (909 m%)
+    dc: vin_val = 830e-03     (5.45 %), step = 5e-03        (909 m%)
+    dc: vin_val = 835e-03     (6.36 %), step = 5e-03        (909 m%)
+    dc: vin_val = 840e-03     (7.27 %), step = 5e-03        (909 m%)
+    dc: vin_val = 845e-03     (8.18 %), step = 5e-03        (909 m%)
+    dc: vin_val = 850e-03     (9.09 %), step = 5e-03        (909 m%)
+    dc: vin_val = 855e-03       (10 %), step = 5e-03        (909 m%)
+    dc: vin_val = 860e-03     (10.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 865e-03     (11.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 870e-03     (12.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 875e-03     (13.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 880e-03     (14.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 885e-03     (15.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 890e-03     (16.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 895e-03     (17.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 900e-03     (18.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 905e-03     (19.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 910e-03       (20 %), step = 5e-03        (909 m%)
+    dc: vin_val = 915e-03     (20.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 920e-03     (21.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 925e-03     (22.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 930e-03     (23.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 935e-03     (24.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 940e-03     (25.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 945e-03     (26.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 950e-03     (27.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 955e-03     (28.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 960e-03     (29.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 965e-03       (30 %), step = 5e-03        (909 m%)
+    dc: vin_val = 970e-03     (30.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 975e-03     (31.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 980e-03     (32.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 985e-03     (33.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 990e-03     (34.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 995e-03     (35.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1           (36.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.005       (37.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.01        (38.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.015       (39.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.02          (40 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.025       (40.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.03        (41.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.035       (42.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.04        (43.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.045       (44.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.05        (45.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.055       (46.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.06        (47.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.065       (48.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.07        (49.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.075         (50 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.08        (50.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.085       (51.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.09        (52.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.095       (53.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.1         (54.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.105       (55.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.11        (56.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.115       (57.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.12        (58.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.125       (59.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.13          (60 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.135       (60.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.14        (61.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.145       (62.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.15        (63.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.155       (64.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.16        (65.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.165       (66.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.17        (67.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.175       (68.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.18        (69.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.185         (70 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.19        (70.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.195       (71.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.2         (72.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.205       (73.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.21        (74.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.215       (75.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.22        (76.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.225       (77.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.23        (78.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.235       (79.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.24          (80 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.245       (80.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.25        (81.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.255       (82.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.26        (83.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.265       (84.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.27        (85.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.275       (86.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.28        (87.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.285       (88.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.29        (89.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.295         (90 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.3         (90.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.305       (91.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.31        (92.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.315       (93.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.32        (94.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.325       (95.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.33        (96.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.335       (97.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.34        (98.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.345       (99.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.35         (100 %), step = 5e-03        (909 m%)
+Total time required for dc analysis `dc': CPU = 101.984 ms, elapsed = 102.052
+        ms.
+Time accumulated: CPU = 539.917 ms, elapsed = 1.54835 s.
+Peak resident memory used = 37.2 Mbytes.
+
+
+Notice from spectre.
+    550 warnings suppressed.
+Warning from spectre.
+    WARNING (CMI-2477): I0.MPASS: `Rds' = 976.342 nOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M8: `Rds' = 3.92157 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M5: `Rds' = 3.92157 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M7: `Rds' = 3.92157 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M1: `Rds' = 3.92157 uOhm is less than 0.001.
+        Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+modelParameter: writing model parameter values to rawfile.
+element: writing instance parameter values to rawfile.
+outputParameter: writing output parameter values to rawfile.
+designParamVals: writing netlist parameters to rawfile.
+primitives: writing primitives to rawfile.
+subckts: writing subcircuits to rawfile.
+INFO (ADE-3071): Simulation completed successfully.
+reading simulation data...
+      ...successful.
+LINE_REG SS @10mA: V(1.10)=0.89930V V(1.20)=0.89979V V(1.32)=0.90003V | LineReg=3.309 mV/V | Vdo(-1pct)=123.3 mV Vdo(-2pct)=121.9 mV
+Delete psf data in /dev/shm/ldo_work/sim_line_FF/psf.
+Begin Incremental Netlisting Dec 29 22:45:06 2026
+End netlisting Dec 29 22:45:06 2026
+
+	The netlist is up to date.
+	Time taken to compare the design with netlist:   0.0s
+
+Aggregate audit (10:45:07 PM, Tue Dec 29, 2026):
+Time used: CPU = 586 ms, elapsed = 4.72 s, util. = 12.4%.
+Time spent in licensing: elapsed = 276 ms, percentage of total = 5.86%.
+Peak memory used = 37.3 Mbytes.
+Simulation started at: 10:45:03 PM, Tue Dec 29, 2026, ended at: 10:45:07 PM,
+        Tue Dec 29, 2026, with elapsed time (wall clock): 4.72 s.
+spectre completes with 0 errors, 15 warnings, and 2 notices.
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 12.1.0.347.isr3 32bit -- 10 Jan 2013
+Copyright (C) 1989-2012 Cadence Design Systems, Inc. All rights reserved
+        worldwide. Cadence, Virtuoso and Spectre are registered trademarks of
+        Cadence Design Systems, Inc. All others are the property of their
+        respective holders.
+
+Protected by U.S. Patents: 
+        5,610,847; 5,790,436; 5,812,431; 5,859,785; 5,949,992; 5,987,238; 
+        6,088,523; 6,101,323; 6,151,698; 6,181,754; 6,260,176; 6,278,964; 
+        6,349,272; 6,374,390; 6,493,849; 6,504,885; 6,618,837; 6,636,839; 
+        6,778,025; 6,832,358; 6,851,097; 6,928,626; 7,024,652; 7,035,782; 
+        7,085,700; 7,143,021; 7,493,240; 7,571,401.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA
+        Security, Inc.
+
+User: buet   Host: cadence   HostID: 7F0100   PID: 20394
+Memory  available: 690.2415 MB  physical: 6.0956 GB
+CPU Type: 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz
+          Processor PhysicalID CoreID Frequency
+              0         0        0     2688.0
+              1         0        1     2688.0
+
+
+Simulating `input.scs' on cadence at 10:45:08 PM, Tue Dec 29, 2026 (process id:
+        20394).
+Current working directory:
+        /home/buet/simulation/ldo_90nm_dc_tb/spectre/schematic/netlist.
+Reading file: 
+        /home/buet/simulation/ldo_90nm_dc_tb/spectre/schematic/netlist/input.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_resistor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/resd_va.va
+Reading link: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/rnoise_va.va
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_capacitor.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
+
+Time for NDB Parsing: CPU = 258.96 ms, elapsed = 244.929 ms.
+Time accumulated: CPU = 258.96 ms, elapsed = 244.929 ms.
+Peak resident memory used = 32.2 Mbytes.
+
+
+Time for Elaboration: CPU = 14.998 ms, elapsed = 15.48 ms.
+Time accumulated: CPU = 273.958 ms, elapsed = 260.545 ms.
+Peak resident memory used = 34.8 Mbytes.
+
+
+Time for EDB Visiting: CPU = 1 ms, elapsed = 924.11 us.
+Time accumulated: CPU = 275.957 ms, elapsed = 261.665 ms.
+Peak resident memory used = 35.2 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): I0.MPASS: `Rds' = 976.098 nOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M8: `Rds' = 3.91763 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M5: `Rds' = 3.91763 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M7: `Rds' = 3.91763 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M1: `Rds' = 3.91763 uOhm is less than 0.001.
+        Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+Circuit inventory:
+              nodes 13
+            bsim3v3 9     
+          capacitor 2     
+            isource 2     
+            phy_res 4     
+           resistor 2     
+            vsource 2     
+
+
+Notice from spectre.
+    5 warnings suppressed.
+
+
+Time for parsing: CPU = 1 ms, elapsed = 2.3241 ms.
+Time accumulated: CPU = 276.957 ms, elapsed = 264.101 ms.
+Peak resident memory used = 36 Mbytes.
+
+Entering remote command mode using MPSC service (spectre, ipi, v0.0,
+        spectre0_20184_3, ).
+Spectre Control Language log file is `input.scllog'.
+simulate...
+
+******************
+DC Analysis `dcOp'
+******************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+Convergence achieved in 7 iterations.
+Total time required for dc analysis `dcOp': CPU = 7 ms, elapsed = 7.4811 ms.
+Time accumulated: CPU = 286.955 ms, elapsed = 1.34044 s.
+Peak resident memory used = 36.8 Mbytes.
+
+dcOpInfo: writing operating point information to rawfile.
+
+*********************************************
+DC Analysis `dc': vin_val = (800e-03 -> 1.35)
+*********************************************
+
+Warning from spectre during DC analysis `dc'.
+    WARNING (CMI-2477): I0.MPASS: `Rds' = 976.098 nOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M8: `Rds' = 3.91763 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M5: `Rds' = 3.91763 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M7: `Rds' = 3.91763 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M1: `Rds' = 3.91763 uOhm is less than 0.001.
+        Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+    dc: vin_val = 815e-03     (2.73 %), step = 5e-03        (909 m%)
+    dc: vin_val = 820e-03     (3.64 %), step = 5e-03        (909 m%)
+    dc: vin_val = 825e-03     (4.55 %), step = 5e-03        (909 m%)
+    dc: vin_val = 830e-03     (5.45 %), step = 5e-03        (909 m%)
+    dc: vin_val = 835e-03     (6.36 %), step = 5e-03        (909 m%)
+    dc: vin_val = 840e-03     (7.27 %), step = 5e-03        (909 m%)
+    dc: vin_val = 845e-03     (8.18 %), step = 5e-03        (909 m%)
+    dc: vin_val = 850e-03     (9.09 %), step = 5e-03        (909 m%)
+    dc: vin_val = 855e-03       (10 %), step = 5e-03        (909 m%)
+    dc: vin_val = 860e-03     (10.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 865e-03     (11.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 870e-03     (12.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 875e-03     (13.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 880e-03     (14.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 885e-03     (15.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 890e-03     (16.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 895e-03     (17.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 900e-03     (18.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 905e-03     (19.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 910e-03       (20 %), step = 5e-03        (909 m%)
+    dc: vin_val = 915e-03     (20.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 920e-03     (21.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 925e-03     (22.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 930e-03     (23.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 935e-03     (24.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 940e-03     (25.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 945e-03     (26.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 950e-03     (27.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 955e-03     (28.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 960e-03     (29.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 965e-03       (30 %), step = 5e-03        (909 m%)
+    dc: vin_val = 970e-03     (30.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 975e-03     (31.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 980e-03     (32.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 985e-03     (33.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 990e-03     (34.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 995e-03     (35.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1           (36.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.005       (37.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.01        (38.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.015       (39.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.02          (40 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.025       (40.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.03        (41.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.035       (42.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.04        (43.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.045       (44.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.05        (45.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.055       (46.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.06        (47.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.065       (48.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.07        (49.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.075         (50 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.08        (50.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.085       (51.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.09        (52.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.095       (53.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.1         (54.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.105       (55.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.11        (56.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.115       (57.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.12        (58.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.125       (59.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.13          (60 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.135       (60.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.14        (61.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.145       (62.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.15        (63.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.155       (64.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.16        (65.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.165       (66.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.17        (67.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.175       (68.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.18        (69.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.185         (70 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.19        (70.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.195       (71.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.2         (72.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.205       (73.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.21        (74.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.215       (75.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.22        (76.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.225       (77.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.23        (78.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.235       (79.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.24          (80 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.245       (80.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.25        (81.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.255       (82.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.26        (83.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.265       (84.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.27        (85.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.275       (86.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.28        (87.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.285       (88.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.29        (89.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.295         (90 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.3         (90.9 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.305       (91.8 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.31        (92.7 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.315       (93.6 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.32        (94.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.325       (95.5 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.33        (96.4 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.335       (97.3 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.34        (98.2 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.345       (99.1 %), step = 5e-03        (909 m%)
+    dc: vin_val = 1.35         (100 %), step = 5e-03        (909 m%)
+Total time required for dc analysis `dc': CPU = 219.966 ms, elapsed = 221.196
+        ms.
+Time accumulated: CPU = 517.92 ms, elapsed = 1.57293 s.
+Peak resident memory used = 37.2 Mbytes.
+
+
+Notice from spectre.
+    550 warnings suppressed.
+Warning from spectre.
+    WARNING (CMI-2477): I0.MPASS: `Rds' = 976.098 nOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M8: `Rds' = 3.91763 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M5: `Rds' = 3.91763 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M7: `Rds' = 3.91763 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): I0.I_EA.M1: `Rds' = 3.91763 uOhm is less than 0.001.
+        Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+modelParameter: writing model parameter values to rawfile.
+element: writing instance parameter values to rawfile.
+outputParameter: writing output parameter values to rawfile.
+designParamVals: writing netlist parameters to rawfile.
+primitives: writing primitives to rawfile.
+subckts: writing subcircuits to rawfile.
+INFO (ADE-3071): Simulation completed successfully.
+reading simulation data...
+      ...successful.
+LINE_REG FF @10mA: V(1.10)=0.90005V V(1.20)=0.90024V V(1.32)=0.90043V | LineReg=1.766 mV/V | Vdo(-1pct)=57.0 mV Vdo(-2pct)=56.7 mV
+("NN" "SS" "FF")
+> > > 
+================ B. 13-CORNER PVT MATRIX (IL=10mA) ================
+t
+> 
+Aggregate audit (10:45:12 PM, Tue Dec 29, 2026):
+Time used: CPU = 576 ms, elapsed = 4.73 s, util. = 12.2%.
+Time spent in licensing: elapsed = 208 ms.
+Peak memory used = 37.3 Mbytes.
+Simulation started at: 10:45:08 PM, Tue Dec 29, 2026, ended at: 10:45:12 PM,
+        Tue Dec 29, 2026, with elapsed time (wall clock): 4.73 s.
+spectre completes with 0 errors, 15 warnings, and 2 notices.
+(OpAmp_90nm ldo_90nm_stb_tb schematic)
+> "0.6"
+> "0.01"
+> "1e-06"
+> "1.0"
+> "/V_IN/PLUS"
+> > (("NN" 1.2 27) 
+    ("NN" 1.1 27) 
+    ("NN" 1.32 27) 
+    ("NN" 1.2 -40) 
+    ("NN" 1.2 85)
+    ("SS" 1.2 27) 
+    ("FF" 1.2 27) 
+    ("SF" 1.2 27) 
+    ("FS" 1.2 27) 
+    ("SS" 1.1 85)
+    ("SS" 1.1 -40) 
+    ("FF" 1.32 -40) 
+    ("FF" 1.32 85)
+)
+> > Delete psf data in /dev/shm/ldo_work/sim_pvt/psf.
+Begin Incremental Netlisting Dec 29 22:45:14 2026
+End netlisting Dec 29 22:45:14 2026
+
+	The netlist is up to date.
+	Time taken to compare the design with netlist:   0.0s
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 12.1.0.347.isr3 32bit -- 10 Jan 2013
+Copyright (C) 1989-2012 Cadence Design Systems, Inc. All rights reserved
+        worldwide. Cadence, Virtuoso and Spectre are registered trademarks of
+        Cadence Design Systems, Inc. All others are the property of their
+        respective holders.
+
+Protected by U.S. Patents: 
+        5,610,847; 5,790,436; 5,812,431; 5,859,785; 5,949,992; 5,987,238; 
+        6,088,523; 6,101,323; 6,151,698; 6,181,754; 6,260,176; 6,278,964; 
+        6,349,272; 6,374,390; 6,493,849; 6,504,885; 6,618,837; 6,636,839; 
+        6,778,025; 6,832,358; 6,851,097; 6,928,626; 7,024,652; 7,035,782; 
+        7,085,700; 7,143,021; 7,493,240; 7,571,401.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA
+        Security, Inc.
+
+User: buet   Host: cadence   HostID: 7F0100   PID: 20439
+Memory  available: 690.0285 MB  physical: 6.0956 GB
+CPU Type: 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz
+          Processor PhysicalID CoreID Frequency
+              0         0        0     2688.0
+              1         0        1     2688.0
+
+
+Simulating `input.scs' on cadence at 10:45:14 PM, Tue Dec 29, 2026 (process id:
+        20439).
+Current working directory:
+        /home/buet/simulation/ldo_90nm_stb_tb/spectre/schematic/netlist.
+Reading file: 
+        /home/buet/simulation/ldo_90nm_stb_tb/spectre/schematic/netlist/input.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_resistor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/resd_va.va
+Reading link: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/rnoise_va.va
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_capacitor.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
+
+Time for NDB Parsing: CPU = 252.961 ms, elapsed = 238.876 ms.
+Time accumulated: CPU = 252.961 ms, elapsed = 238.876 ms.
+Peak resident memory used = 32.3 Mbytes.
+
+
+Time for Elaboration: CPU = 18.996 ms, elapsed = 19.1491 ms.
+Time accumulated: CPU = 271.957 ms, elapsed = 258.141 ms.
+Peak resident memory used = 34.9 Mbytes.
+
+
+Time for EDB Visiting: CPU = 1 ms, elapsed = 934.124 us.
+Time accumulated: CPU = 272.957 ms, elapsed = 259.267 ms.
+Peak resident memory used = 35.3 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): MPASS: `Rds' = 976.22 nOhm is less than 0.001. Set to
+        0.
+    WARNING (CMI-2477): I_EA.M8: `Rds' = 3.9196 uOhm is less than 0.001. Set to
+        0.
+    WARNING (CMI-2477): I_EA.M5: `Rds' = 3.9196 uOhm is less than 0.001. Set to
+        0.
+    WARNING (CMI-2477): I_EA.M7: `Rds' = 3.9196 uOhm is less than 0.001. Set to
+        0.
+    WARNING (CMI-2477): I_EA.M1: `Rds' = 3.9196 uOhm is less than 0.001. Set to
+        0.
+        Further occurrences of this warning will be suppressed.
+
+
+Circuit inventory:
+              nodes 14
+            bsim3v3 9     
+          capacitor 2     
+             iprobe 1     
+            isource 2     
+            phy_res 4     
+           resistor 2     
+            vsource 2     
+
+
+Notice from spectre.
+    5 warnings suppressed.
+
+
+Time for parsing: CPU = 3 ms, elapsed = 3.62802 ms.
+Time accumulated: CPU = 275.957 ms, elapsed = 263.01 ms.
+Peak resident memory used = 36 Mbytes.
+
+Entering remote command mode using MPSC service (spectre, ipi, v0.0,
+        spectre0_20184_4, ).
+Spectre Control Language log file is `input.scllog'.
+simulate...
+
+******************
+DC Analysis `dcOp'
+******************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+Convergence achieved in 7 iterations.
+Total time required for dc analysis `dcOp': CPU = 3 ms, elapsed = 3.59106 ms.
+Time accumulated: CPU = 281.956 ms, elapsed = 1.3009 s.
+Peak resident memory used = 36.9 Mbytes.
+
+dcOpInfo: writing operating point information to rawfile.
+
+**************************************************
+Stability Analysis `stb': freq = (1 Hz -> 100 MHz)
+**************************************************
+
+Notice from spectre during STB analysis `stb'.
+    Operating points will not be recomputed: the circuit and conditions were
+        not changed since previous analysis.
+
+    stb: freq = 1.585 Hz     (2.5 %), step = 139.5 mHz    (500 m%)
+    stb: freq = 1.738 Hz       (3 %), step = 152.9 mHz    (500 m%)
+    stb: freq = 1.905 Hz     (3.5 %), step = 167.7 mHz    (500 m%)
+    stb: freq = 2.089 Hz       (4 %), step = 183.8 mHz    (500 m%)
+    stb: freq = 2.291 Hz     (4.5 %), step = 201.6 mHz    (500 m%)
+    stb: freq = 2.512 Hz       (5 %), step = 221 mHz      (500 m%)
+    stb: freq = 2.754 Hz     (5.5 %), step = 242.3 mHz    (500 m%)
+    stb: freq = 3.02 Hz        (6 %), step = 265.7 mHz    (500 m%)
+    stb: freq = 3.311 Hz     (6.5 %), step = 291.4 mHz    (500 m%)
+    stb: freq = 3.631 Hz       (7 %), step = 319.5 mHz    (500 m%)
+    stb: freq = 3.981 Hz     (7.5 %), step = 350.3 mHz    (500 m%)
+    stb: freq = 4.365 Hz       (8 %), step = 384.1 mHz    (500 m%)
+    stb: freq = 4.786 Hz     (8.5 %), step = 421.1 mHz    (500 m%)
+    stb: freq = 5.248 Hz       (9 %), step = 461.8 mHz    (500 m%)
+    stb: freq = 5.754 Hz     (9.5 %), step = 506.3 mHz    (500 m%)
+    stb: freq = 6.31 Hz       (10 %), step = 555.2 mHz    (500 m%)
+    stb: freq = 6.918 Hz    (10.5 %), step = 608.7 mHz    (500 m%)
+    stb: freq = 7.586 Hz      (11 %), step = 667.5 mHz    (500 m%)
+    stb: freq = 8.318 Hz    (11.5 %), step = 731.9 mHz    (500 m%)
+    stb: freq = 9.12 Hz       (12 %), step = 802.5 mHz    (500 m%)
+    stb: freq = 10 Hz       (12.5 %), step = 879.9 mHz    (500 m%)
+    stb: freq = 10.96 Hz      (13 %), step = 964.8 mHz    (500 m%)
+    stb: freq = 12.02 Hz    (13.5 %), step = 1.058 Hz     (500 m%)
+    stb: freq = 13.18 Hz      (14 %), step = 1.16 Hz      (500 m%)
+    stb: freq = 14.45 Hz    (14.5 %), step = 1.272 Hz     (500 m%)
+    stb: freq = 15.85 Hz      (15 %), step = 1.395 Hz     (500 m%)
+    stb: freq = 17.38 Hz    (15.5 %), step = 1.529 Hz     (500 m%)
+    stb: freq = 19.05 Hz      (16 %), step = 1.677 Hz     (500 m%)
+    stb: freq = 20.89 Hz    (16.5 %), step = 1.838 Hz     (500 m%)
+    stb: freq = 22.91 Hz      (17 %), step = 2.016 Hz     (500 m%)
+    stb: freq = 25.12 Hz    (17.5 %), step = 2.21 Hz      (500 m%)
+    stb: freq = 27.54 Hz      (18 %), step = 2.423 Hz     (500 m%)
+    stb: freq = 30.2 Hz     (18.5 %), step = 2.657 Hz     (500 m%)
+    stb: freq = 33.11 Hz      (19 %), step = 2.914 Hz     (500 m%)
+    stb: freq = 36.31 Hz    (19.5 %), step = 3.195 Hz     (500 m%)
+    stb: freq = 39.81 Hz      (20 %), step = 3.503 Hz     (500 m%)
+    stb: freq = 43.65 Hz    (20.5 %), step = 3.841 Hz     (500 m%)
+    stb: freq = 47.86 Hz      (21 %), step = 4.211 Hz     (500 m%)
+    stb: freq = 52.48 Hz    (21.5 %), step = 4.618 Hz     (500 m%)
+    stb: freq = 57.54 Hz      (22 %), step = 5.063 Hz     (500 m%)
+    stb: freq = 63.1 Hz     (22.5 %), step = 5.552 Hz     (500 m%)
+    stb: freq = 69.18 Hz      (23 %), step = 6.087 Hz     (500 m%)
+    stb: freq = 75.86 Hz    (23.5 %), step = 6.675 Hz     (500 m%)
+    stb: freq = 83.18 Hz      (24 %), step = 7.319 Hz     (500 m%)
+    stb: freq = 91.2 Hz     (24.5 %), step = 8.025 Hz     (500 m%)
+    stb: freq = 100 Hz        (25 %), step = 8.799 Hz     (500 m%)
+    stb: freq = 109.6 Hz    (25.5 %), step = 9.648 Hz     (500 m%)
+    stb: freq = 120.2 Hz      (26 %), step = 10.58 Hz     (500 m%)
+    stb: freq = 131.8 Hz    (26.5 %), step = 11.6 Hz      (500 m%)
+    stb: freq = 144.5 Hz      (27 %), step = 12.72 Hz     (500 m%)
+    stb: freq = 158.5 Hz    (27.5 %), step = 13.95 Hz     (500 m%)
+    stb: freq = 173.8 Hz      (28 %), step = 15.29 Hz     (500 m%)
+    stb: freq = 190.5 Hz    (28.5 %), step = 16.77 Hz     (500 m%)
+    stb: freq = 208.9 Hz      (29 %), step = 18.38 Hz     (500 m%)
+    stb: freq = 229.1 Hz    (29.5 %), step = 20.16 Hz     (500 m%)
+    stb: freq = 251.2 Hz      (30 %), step = 22.1 Hz      (500 m%)
+    stb: freq = 275.4 Hz    (30.5 %), step = 24.23 Hz     (500 m%)
+    stb: freq = 302 Hz        (31 %), step = 26.57 Hz     (500 m%)
+    stb: freq = 331.1 Hz    (31.5 %), step = 29.14 Hz     (500 m%)
+    stb: freq = 363.1 Hz      (32 %), step = 31.95 Hz     (500 m%)
+    stb: freq = 398.1 Hz    (32.5 %), step = 35.03 Hz     (500 m%)
+    stb: freq = 436.5 Hz      (33 %), step = 38.41 Hz     (500 m%)
+    stb: freq = 478.6 Hz    (33.5 %), step = 42.11 Hz     (500 m%)
+    stb: freq = 524.8 Hz      (34 %), step = 46.18 Hz     (500 m%)
+    stb: freq = 575.4 Hz    (34.5 %), step = 50.63 Hz     (500 m%)
+    stb: freq = 631 Hz        (35 %), step = 55.52 Hz     (500 m%)
+    stb: freq = 691.8 Hz    (35.5 %), step = 60.87 Hz     (500 m%)
+    stb: freq = 758.6 Hz      (36 %), step = 66.75 Hz     (500 m%)
+    stb: freq = 831.8 Hz    (36.5 %), step = 73.19 Hz     (500 m%)
+    stb: freq = 912 Hz        (37 %), step = 80.25 Hz     (500 m%)
+    stb: freq = 1 kHz       (37.5 %), step = 87.99 Hz     (500 m%)
+    stb: freq = 1.096 kHz     (38 %), step = 96.48 Hz     (500 m%)
+    stb: freq = 1.202 kHz   (38.5 %), step = 105.8 Hz     (500 m%)
+    stb: freq = 1.318 kHz     (39 %), step = 116 Hz       (500 m%)
+    stb: freq = 1.445 kHz   (39.5 %), step = 127.2 Hz     (500 m%)
+    stb: freq = 1.585 kHz     (40 %), step = 139.5 Hz     (500 m%)
+    stb: freq = 1.738 kHz   (40.5 %), step = 152.9 Hz     (500 m%)
+    stb: freq = 1.905 kHz     (41 %), step = 167.7 Hz     (500 m%)
+    stb: freq = 2.089 kHz   (41.5 %), step = 183.8 Hz     (500 m%)
+    stb: freq = 2.291 kHz     (42 %), step = 201.6 Hz     (500 m%)
+    stb: freq = 2.512 kHz   (42.5 %), step = 221 Hz       (500 m%)
+    stb: freq = 2.754 kHz     (43 %), step = 242.3 Hz     (500 m%)
+    stb: freq = 3.02 kHz    (43.5 %), step = 265.7 Hz     (500 m%)
+    stb: freq = 3.311 kHz     (44 %), step = 291.4 Hz     (500 m%)
+    stb: freq = 3.631 kHz   (44.5 %), step = 319.5 Hz     (500 m%)
+    stb: freq = 3.981 kHz     (45 %), step = 350.3 Hz     (500 m%)
+    stb: freq = 4.365 kHz   (45.5 %), step = 384.1 Hz     (500 m%)
+    stb: freq = 4.786 kHz     (46 %), step = 421.1 Hz     (500 m%)
+    stb: freq = 5.248 kHz   (46.5 %), step = 461.8 Hz     (500 m%)
+    stb: freq = 5.754 kHz     (47 %), step = 506.3 Hz     (500 m%)
+    stb: freq = 6.31 kHz    (47.5 %), step = 555.2 Hz     (500 m%)
+    stb: freq = 6.918 kHz     (48 %), step = 608.7 Hz     (500 m%)
+    stb: freq = 7.586 kHz   (48.5 %), step = 667.5 Hz     (500 m%)
+    stb: freq = 8.318 kHz     (49 %), step = 731.9 Hz     (500 m%)
+    stb: freq = 9.12 kHz    (49.5 %), step = 802.5 Hz     (500 m%)
+    stb: freq = 10 kHz        (50 %), step = 879.9 Hz     (500 m%)
+    stb: freq = 10.96 kHz   (50.5 %), step = 964.8 Hz     (500 m%)
+    stb: freq = 12.02 kHz     (51 %), step = 1.058 kHz    (500 m%)
+    stb: freq = 13.18 kHz   (51.5 %), step = 1.16 kHz     (500 m%)
+    stb: freq = 14.45 kHz     (52 %), step = 1.272 kHz    (500 m%)
+    stb: freq = 15.85 kHz   (52.5 %), step = 1.395 kHz    (500 m%)
+    stb: freq = 17.38 kHz     (53 %), step = 1.529 kHz    (500 m%)
+    stb: freq = 19.05 kHz   (53.5 %), step = 1.677 kHz    (500 m%)
+    stb: freq = 20.89 kHz     (54 %), step = 1.838 kHz    (500 m%)
+    stb: freq = 22.91 kHz   (54.5 %), step = 2.016 kHz    (500 m%)
+    stb: freq = 25.12 kHz     (55 %), step = 2.21 kHz     (500 m%)
+    stb: freq = 27.54 kHz   (55.5 %), step = 2.423 kHz    (500 m%)
+    stb: freq = 30.2 kHz      (56 %), step = 2.657 kHz    (500 m%)
+    stb: freq = 33.11 kHz   (56.5 %), step = 2.914 kHz    (500 m%)
+    stb: freq = 36.31 kHz     (57 %), step = 3.195 kHz    (500 m%)
+    stb: freq = 39.81 kHz   (57.5 %), step = 3.503 kHz    (500 m%)
+    stb: freq = 43.65 kHz     (58 %), step = 3.841 kHz    (500 m%)
+    stb: freq = 47.86 kHz   (58.5 %), step = 4.211 kHz    (500 m%)
+    stb: freq = 52.48 kHz     (59 %), step = 4.618 kHz    (500 m%)
+    stb: freq = 57.54 kHz   (59.5 %), step = 5.063 kHz    (500 m%)
+    stb: freq = 63.1 kHz      (60 %), step = 5.552 kHz    (500 m%)
+    stb: freq = 69.18 kHz   (60.5 %), step = 6.087 kHz    (500 m%)
+    stb: freq = 75.86 kHz     (61 %), step = 6.675 kHz    (500 m%)
+    stb: freq = 83.18 kHz   (61.5 %), step = 7.319 kHz    (500 m%)
+    stb: freq = 91.2 kHz      (62 %), step = 8.025 kHz    (500 m%)
+    stb: freq = 100 kHz     (62.5 %), step = 8.799 kHz    (500 m%)
+    stb: freq = 109.6 kHz     (63 %), step = 9.648 kHz    (500 m%)
+    stb: freq = 120.2 kHz   (63.5 %), step = 10.58 kHz    (500 m%)
+    stb: freq = 131.8 kHz     (64 %), step = 11.6 kHz     (500 m%)
+    stb: freq = 144.5 kHz   (64.5 %), step = 12.72 kHz    (500 m%)
+    stb: freq = 158.5 kHz     (65 %), step = 13.95 kHz    (500 m%)
+    stb: freq = 173.8 kHz   (65.5 %), step = 15.29 kHz    (500 m%)
+    stb: freq = 190.5 kHz     (66 %), step = 16.77 kHz    (500 m%)
+    stb: freq = 208.9 kHz   (66.5 %), step = 18.38 kHz    (500 m%)
+    stb: freq = 229.1 kHz     (67 %), step = 20.16 kHz    (500 m%)
+    stb: freq = 251.2 kHz   (67.5 %), step = 22.1 kHz     (500 m%)
+    stb: freq = 275.4 kHz     (68 %), step = 24.23 kHz    (500 m%)
+    stb: freq = 302 kHz     (68.5 %), step = 26.57 kHz    (500 m%)
+    stb: freq = 331.1 kHz     (69 %), step = 29.14 kHz    (500 m%)
+    stb: freq = 363.1 kHz   (69.5 %), step = 31.95 kHz    (500 m%)
+    stb: freq = 398.1 kHz     (70 %), step = 35.03 kHz    (500 m%)
+    stb: freq = 436.5 kHz   (70.5 %), step = 38.41 kHz    (500 m%)
+    stb: freq = 478.6 kHz     (71 %), step = 42.11 kHz    (500 m%)
+    stb: freq = 524.8 kHz   (71.5 %), step = 46.18 kHz    (500 m%)
+    stb: freq = 575.4 kHz     (72 %), step = 50.63 kHz    (500 m%)
+    stb: freq = 631 kHz     (72.5 %), step = 55.52 kHz    (500 m%)
+    stb: freq = 691.8 kHz     (73 %), step = 60.87 kHz    (500 m%)
+    stb: freq = 758.6 kHz   (73.5 %), step = 66.75 kHz    (500 m%)
+    stb: freq = 831.8 kHz     (74 %), step = 73.19 kHz    (500 m%)
+    stb: freq = 912 kHz     (74.5 %), step = 80.25 kHz    (500 m%)
+    stb: freq = 1 MHz         (75 %), step = 87.99 kHz    (500 m%)
+    stb: freq = 1.096 MHz   (75.5 %), step = 96.48 kHz    (500 m%)
+    stb: freq = 1.202 MHz     (76 %), step = 105.8 kHz    (500 m%)
+    stb: freq = 1.318 MHz   (76.5 %), step = 116 kHz      (500 m%)
+    stb: freq = 1.445 MHz     (77 %), step = 127.2 kHz    (500 m%)
+    stb: freq = 1.585 MHz   (77.5 %), step = 139.5 kHz    (500 m%)
+    stb: freq = 1.738 MHz     (78 %), step = 152.9 kHz    (500 m%)
+    stb: freq = 1.905 MHz   (78.5 %), step = 167.7 kHz    (500 m%)
+    stb: freq = 2.089 MHz     (79 %), step = 183.8 kHz    (500 m%)
+    stb: freq = 2.291 MHz   (79.5 %), step = 201.6 kHz    (500 m%)
+    stb: freq = 2.512 MHz     (80 %), step = 221 kHz      (500 m%)
+    stb: freq = 2.754 MHz   (80.5 %), step = 242.3 kHz    (500 m%)
+    stb: freq = 3.02 MHz      (81 %), step = 265.7 kHz    (500 m%)
+    stb: freq = 3.311 MHz   (81.5 %), step = 291.4 kHz    (500 m%)
+    stb: freq = 3.631 MHz     (82 %), step = 319.5 kHz    (500 m%)
+    stb: freq = 3.981 MHz   (82.5 %), step = 350.3 kHz    (500 m%)
+    stb: freq = 4.365 MHz     (83 %), step = 384.1 kHz    (500 m%)
+    stb: freq = 4.786 MHz   (83.5 %), step = 421.1 kHz    (500 m%)
+    stb: freq = 5.248 MHz     (84 %), step = 461.8 kHz    (500 m%)
+    stb: freq = 5.754 MHz   (84.5 %), step = 506.3 kHz    (500 m%)
+    stb: freq = 6.31 MHz      (85 %), step = 555.2 kHz    (500 m%)
+    stb: freq = 6.918 MHz   (85.5 %), step = 608.7 kHz    (500 m%)
+    stb: freq = 7.586 MHz     (86 %), step = 667.5 kHz    (500 m%)
+    stb: freq = 8.318 MHz   (86.5 %), step = 731.9 kHz    (500 m%)
+    stb: freq = 9.12 MHz      (87 %), step = 802.5 kHz    (500 m%)
+    stb: freq = 10 MHz      (87.5 %), step = 879.9 kHz    (500 m%)
+    stb: freq = 10.96 MHz     (88 %), step = 964.8 kHz    (500 m%)
+    stb: freq = 12.02 MHz   (88.5 %), step = 1.058 MHz    (500 m%)
+    stb: freq = 13.18 MHz     (89 %), step = 1.16 MHz     (500 m%)
+    stb: freq = 14.45 MHz   (89.5 %), step = 1.272 MHz    (500 m%)
+    stb: freq = 15.85 MHz     (90 %), step = 1.395 MHz    (500 m%)
+    stb: freq = 17.38 MHz   (90.5 %), step = 1.529 MHz    (500 m%)
+    stb: freq = 19.05 MHz     (91 %), step = 1.677 MHz    (500 m%)
+    stb: freq = 20.89 MHz   (91.5 %), step = 1.838 MHz    (500 m%)
+    stb: freq = 22.91 MHz     (92 %), step = 2.016 MHz    (500 m%)
+    stb: freq = 25.12 MHz   (92.5 %), step = 2.21 MHz     (500 m%)
+    stb: freq = 27.54 MHz     (93 %), step = 2.423 MHz    (500 m%)
+    stb: freq = 30.2 MHz    (93.5 %), step = 2.657 MHz    (500 m%)
+    stb: freq = 33.11 MHz     (94 %), step = 2.914 MHz    (500 m%)
+    stb: freq = 36.31 MHz   (94.5 %), step = 3.195 MHz    (500 m%)
+    stb: freq = 39.81 MHz     (95 %), step = 3.503 MHz    (500 m%)
+    stb: freq = 43.65 MHz   (95.5 %), step = 3.841 MHz    (500 m%)
+    stb: freq = 47.86 MHz     (96 %), step = 4.211 MHz    (500 m%)
+    stb: freq = 52.48 MHz   (96.5 %), step = 4.618 MHz    (500 m%)
+    stb: freq = 57.54 MHz     (97 %), step = 5.063 MHz    (500 m%)
+    stb: freq = 63.1 MHz    (97.5 %), step = 5.552 MHz    (500 m%)
+    stb: freq = 69.18 MHz     (98 %), step = 6.087 MHz    (500 m%)
+    stb: freq = 75.86 MHz   (98.5 %), step = 6.675 MHz    (500 m%)
+    stb: freq = 83.18 MHz     (99 %), step = 7.319 MHz    (500 m%)
+    stb: freq = 91.2 MHz    (99.5 %), step = 8.025 MHz    (500 m%)
+    stb: freq = 100 MHz      (100 %), step = 8.799 MHz    (500 m%)
+
+Notice from spectre at freq = 100 MHz during STB analysis `stb'.
+    No gain margin. Phase does not reach 0 Deg.
+
+Phase margin = 85.0653 Deg at frequency = 1.65299 MHz.
+Accumulated DC solution time = 0 s.
+Intrinsic stb analysis time =              30 ms.
+Total time required for stb analysis `stb': CPU = 32.995 ms, elapsed = 32.7091
+        ms.
+Time accumulated: CPU = 318.951 ms, elapsed = 1.33905 s.
+Peak resident memory used = 37.6 Mbytes.
+
+modelParameter: writing model parameter values to rawfile.
+element: writing instance parameter values to rawfile.
+outputParameter: writing output parameter values to rawfile.
+designParamVals: writing netlist parameters to rawfile.
+primitives: writing primitives to rawfile.
+subckts: writing subcircuits to rawfile.
+INFO (ADE-3071): Simulation completed successfully.
+reading simulation data...
+      ...successful.
+          Please specify a result name.
+          Please specify a result name.
+          Please specify a result name.
+*Error* fprintf/sprintf: format spec. incompatible with data - "Format is 'PVT %-2s VIN=%.2fV T=%3dC | VOUT=%.5fV VG=%.3fV IQ=%6.2fuA | LG=%5.2fdB UGBW=%7.1fkHz PM=%5.2fdeg MPASS=%L\n', argument #4 is nil"
+> > > 
+================ C. NOISE CONTRIBUTORS ================
+t
+> 
+Aggregate audit (10:45:18 PM, Tue Dec 29, 2026):
+Time used: CPU = 357 ms, elapsed = 4.44 s, util. = 8.04%.
+Time spent in licensing: elapsed = 200 ms.
+Peak memory used = 37.8 Mbytes.
+Simulation started at: 10:45:14 PM, Tue Dec 29, 2026, ended at: 10:45:18 PM,
+        Tue Dec 29, 2026, with elapsed time (wall clock): 4.44 s.
+spectre completes with 0 errors, 5 warnings, and 3 notices.
+(OpAmp_90nm ldo_90nm_psrr_tb schematic)
+> (("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+> "1.2"
+> "0.01"
+> "1e-06"
+> "1.0"
+> "27"
+> "/dev/shm/ldo_work/sim_noise_nn2"
+> t
+> "/V_IN"
+> Delete psf data in /dev/shm/ldo_work/sim_noise_nn2/psf.
+Begin Incremental Netlisting Dec 29 22:45:19 2026
+End netlisting Dec 29 22:45:19 2026
+
+	The netlist is up to date.
+	Time taken to compare the design with netlist:   0.0s
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 12.1.0.347.isr3 32bit -- 10 Jan 2013
+Copyright (C) 1989-2012 Cadence Design Systems, Inc. All rights reserved
+        worldwide. Cadence, Virtuoso and Spectre are registered trademarks of
+        Cadence Design Systems, Inc. All others are the property of their
+        respective holders.
+
+Protected by U.S. Patents: 
+        5,610,847; 5,790,436; 5,812,431; 5,859,785; 5,949,992; 5,987,238; 
+        6,088,523; 6,101,323; 6,151,698; 6,181,754; 6,260,176; 6,278,964; 
+        6,349,272; 6,374,390; 6,493,849; 6,504,885; 6,618,837; 6,636,839; 
+        6,778,025; 6,832,358; 6,851,097; 6,928,626; 7,024,652; 7,035,782; 
+        7,085,700; 7,143,021; 7,493,240; 7,571,401.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA
+        Security, Inc.
+
+User: buet   Host: cadence   HostID: 7F0100   PID: 20484
+Memory  available: 688.6318 MB  physical: 6.0956 GB
+CPU Type: 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz
+          Processor PhysicalID CoreID Frequency
+              0         0        0     2688.0
+              1         0        1     2688.0
+
+
+Simulating `input.scs' on cadence at 10:45:19 PM, Tue Dec 29, 2026 (process id:
+        20484).
+Current working directory:
+        /home/buet/simulation/ldo_90nm_psrr_tb/spectre/schematic/netlist.
+Reading file: 
+        /home/buet/simulation/ldo_90nm_psrr_tb/spectre/schematic/netlist/input.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_resistor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/resd_va.va
+Reading link: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/rnoise_va.va
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_capacitor.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
+
+Time for NDB Parsing: CPU = 264.959 ms, elapsed = 241.236 ms.
+Time accumulated: CPU = 264.959 ms, elapsed = 241.236 ms.
+Peak resident memory used = 32.2 Mbytes.
+
+
+Time for Elaboration: CPU = 16.998 ms, elapsed = 16.798 ms.
+Time accumulated: CPU = 281.957 ms, elapsed = 258.144 ms.
+Peak resident memory used = 34.8 Mbytes.
+
+
+Time for EDB Visiting: CPU = 999 us, elapsed = 915.051 us.
+Time accumulated: CPU = 282.956 ms, elapsed = 259.242 ms.
+Peak resident memory used = 35.2 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): I0.MPASS: `Rds' = 976.22 nOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M8: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M5: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M7: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+    WARNING (CMI-2477): I0.I_EA.M2: `Rds' = 3.9196 uOhm is less than 0.001. Set
+        to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+Circuit inventory:
+              nodes 13
+            bsim3v3 9     
+          capacitor 2     
+            isource 2     
+            phy_res 4     
+           resistor 2     
+            vsource 2     
+
+
+Notice from spectre.
+    5 warnings suppressed.
+
+
+Time for parsing: CPU = 1 ms, elapsed = 2.08807 ms.
+Time accumulated: CPU = 283.956 ms, elapsed = 261.456 ms.
+Peak resident memory used = 36 Mbytes.
+
+Entering remote command mode using MPSC service (spectre, ipi, v0.0,
+        spectre0_20184_5, ).
+Spectre Control Language log file is `input.scllog'.
+simulate...
+
+************************************************
+Noise Analysis `noise': freq = (10 Hz -> 10 MHz)
+************************************************
+    noise: freq = 14.45 Hz    (2.67 %), step = 1.272 Hz     (667 m%)
+    noise: freq = 15.85 Hz    (3.33 %), step = 1.395 Hz     (667 m%)
+    noise: freq = 17.38 Hz       (4 %), step = 1.529 Hz     (667 m%)
+    noise: freq = 19.05 Hz    (4.67 %), step = 1.677 Hz     (667 m%)
+    noise: freq = 20.89 Hz    (5.33 %), step = 1.838 Hz     (667 m%)
+    noise: freq = 22.91 Hz       (6 %), step = 2.016 Hz     (667 m%)
+    noise: freq = 25.12 Hz    (6.67 %), step = 2.21 Hz      (667 m%)
+    noise: freq = 27.54 Hz    (7.33 %), step = 2.423 Hz     (667 m%)
+    noise: freq = 30.2 Hz        (8 %), step = 2.657 Hz     (667 m%)
+    noise: freq = 33.11 Hz    (8.67 %), step = 2.914 Hz     (667 m%)
+    noise: freq = 36.31 Hz    (9.33 %), step = 3.195 Hz     (667 m%)
+    noise: freq = 39.81 Hz      (10 %), step = 3.503 Hz     (667 m%)
+    noise: freq = 43.65 Hz    (10.7 %), step = 3.841 Hz     (667 m%)
+    noise: freq = 47.86 Hz    (11.3 %), step = 4.211 Hz     (667 m%)
+    noise: freq = 52.48 Hz      (12 %), step = 4.618 Hz     (667 m%)
+    noise: freq = 57.54 Hz    (12.7 %), step = 5.063 Hz     (667 m%)
+    noise: freq = 63.1 Hz     (13.3 %), step = 5.552 Hz     (667 m%)
+    noise: freq = 69.18 Hz      (14 %), step = 6.087 Hz     (667 m%)
+    noise: freq = 75.86 Hz    (14.7 %), step = 6.675 Hz     (667 m%)
+    noise: freq = 83.18 Hz    (15.3 %), step = 7.319 Hz     (667 m%)
+    noise: freq = 91.2 Hz       (16 %), step = 8.025 Hz     (667 m%)
+    noise: freq = 100 Hz      (16.7 %), step = 8.799 Hz     (667 m%)
+    noise: freq = 109.6 Hz    (17.3 %), step = 9.648 Hz     (667 m%)
+    noise: freq = 120.2 Hz      (18 %), step = 10.58 Hz     (667 m%)
+    noise: freq = 131.8 Hz    (18.7 %), step = 11.6 Hz      (667 m%)
+    noise: freq = 144.5 Hz    (19.3 %), step = 12.72 Hz     (667 m%)
+    noise: freq = 158.5 Hz      (20 %), step = 13.95 Hz     (667 m%)
+    noise: freq = 173.8 Hz    (20.7 %), step = 15.29 Hz     (667 m%)
+    noise: freq = 190.5 Hz    (21.3 %), step = 16.77 Hz     (667 m%)
+    noise: freq = 208.9 Hz      (22 %), step = 18.38 Hz     (667 m%)
+    noise: freq = 229.1 Hz    (22.7 %), step = 20.16 Hz     (667 m%)
+    noise: freq = 251.2 Hz    (23.3 %), step = 22.1 Hz      (667 m%)
+    noise: freq = 275.4 Hz      (24 %), step = 24.23 Hz     (667 m%)
+    noise: freq = 302 Hz      (24.7 %), step = 26.57 Hz     (667 m%)
+    noise: freq = 331.1 Hz    (25.3 %), step = 29.14 Hz     (667 m%)
+    noise: freq = 363.1 Hz      (26 %), step = 31.95 Hz     (667 m%)
+    noise: freq = 398.1 Hz    (26.7 %), step = 35.03 Hz     (667 m%)
+    noise: freq = 436.5 Hz    (27.3 %), step = 38.41 Hz     (667 m%)
+    noise: freq = 478.6 Hz      (28 %), step = 42.11 Hz     (667 m%)
+    noise: freq = 524.8 Hz    (28.7 %), step = 46.18 Hz     (667 m%)
+    noise: freq = 575.4 Hz    (29.3 %), step = 50.63 Hz     (667 m%)
+    noise: freq = 631 Hz        (30 %), step = 55.52 Hz     (667 m%)
+    noise: freq = 691.8 Hz    (30.7 %), step = 60.87 Hz     (667 m%)
+    noise: freq = 758.6 Hz    (31.3 %), step = 66.75 Hz     (667 m%)
+    noise: freq = 831.8 Hz      (32 %), step = 73.19 Hz     (667 m%)
+    noise: freq = 912 Hz      (32.7 %), step = 80.25 Hz     (667 m%)
+    noise: freq = 1 kHz       (33.3 %), step = 87.99 Hz     (667 m%)
+    noise: freq = 1.096 kHz     (34 %), step = 96.48 Hz     (667 m%)
+    noise: freq = 1.202 kHz   (34.7 %), step = 105.8 Hz     (667 m%)
+    noise: freq = 1.318 kHz   (35.3 %), step = 116 Hz       (667 m%)
+    noise: freq = 1.445 kHz     (36 %), step = 127.2 Hz     (667 m%)
+    noise: freq = 1.585 kHz   (36.7 %), step = 139.5 Hz     (667 m%)
+    noise: freq = 1.738 kHz   (37.3 %), step = 152.9 Hz     (667 m%)
+    noise: freq = 1.905 kHz     (38 %), step = 167.7 Hz     (667 m%)
+    noise: freq = 2.089 kHz   (38.7 %), step = 183.8 Hz     (667 m%)
+    noise: freq = 2.291 kHz   (39.3 %), step = 201.6 Hz     (667 m%)
+    noise: freq = 2.512 kHz     (40 %), step = 221 Hz       (667 m%)
+    noise: freq = 2.754 kHz   (40.7 %), step = 242.3 Hz     (667 m%)
+    noise: freq = 3.02 kHz    (41.3 %), step = 265.7 Hz     (667 m%)
+    noise: freq = 3.311 kHz     (42 %), step = 291.4 Hz     (667 m%)
+    noise: freq = 3.631 kHz   (42.7 %), step = 319.5 Hz     (667 m%)
+    noise: freq = 3.981 kHz   (43.3 %), step = 350.3 Hz     (667 m%)
+    noise: freq = 4.365 kHz     (44 %), step = 384.1 Hz     (667 m%)
+    noise: freq = 4.786 kHz   (44.7 %), step = 421.1 Hz     (667 m%)
+    noise: freq = 5.248 kHz   (45.3 %), step = 461.8 Hz     (667 m%)
+    noise: freq = 5.754 kHz     (46 %), step = 506.3 Hz     (667 m%)
+    noise: freq = 6.31 kHz    (46.7 %), step = 555.2 Hz     (667 m%)
+    noise: freq = 6.918 kHz   (47.3 %), step = 608.7 Hz     (667 m%)
+    noise: freq = 7.586 kHz     (48 %), step = 667.5 Hz     (667 m%)
+    noise: freq = 8.318 kHz   (48.7 %), step = 731.9 Hz     (667 m%)
+    noise: freq = 9.12 kHz    (49.3 %), step = 802.5 Hz     (667 m%)
+    noise: freq = 10 kHz        (50 %), step = 879.9 Hz     (667 m%)
+    noise: freq = 10.96 kHz   (50.7 %), step = 964.8 Hz     (667 m%)
+    noise: freq = 12.02 kHz   (51.3 %), step = 1.058 kHz    (667 m%)
+    noise: freq = 13.18 kHz     (52 %), step = 1.16 kHz     (667 m%)
+    noise: freq = 14.45 kHz   (52.7 %), step = 1.272 kHz    (667 m%)
+    noise: freq = 15.85 kHz   (53.3 %), step = 1.395 kHz    (667 m%)
+    noise: freq = 17.38 kHz     (54 %), step = 1.529 kHz    (667 m%)
+    noise: freq = 19.05 kHz   (54.7 %), step = 1.677 kHz    (667 m%)
+    noise: freq = 20.89 kHz   (55.3 %), step = 1.838 kHz    (667 m%)
+    noise: freq = 22.91 kHz     (56 %), step = 2.016 kHz    (667 m%)
+    noise: freq = 25.12 kHz   (56.7 %), step = 2.21 kHz     (667 m%)
+    noise: freq = 27.54 kHz   (57.3 %), step = 2.423 kHz    (667 m%)
+    noise: freq = 30.2 kHz      (58 %), step = 2.657 kHz    (667 m%)
+    noise: freq = 33.11 kHz   (58.7 %), step = 2.914 kHz    (667 m%)
+    noise: freq = 36.31 kHz   (59.3 %), step = 3.195 kHz    (667 m%)
+    noise: freq = 39.81 kHz     (60 %), step = 3.503 kHz    (667 m%)
+    noise: freq = 43.65 kHz   (60.7 %), step = 3.841 kHz    (667 m%)
+    noise: freq = 47.86 kHz   (61.3 %), step = 4.211 kHz    (667 m%)
+    noise: freq = 52.48 kHz     (62 %), step = 4.618 kHz    (667 m%)
+    noise: freq = 57.54 kHz   (62.7 %), step = 5.063 kHz    (667 m%)
+    noise: freq = 63.1 kHz    (63.3 %), step = 5.552 kHz    (667 m%)
+    noise: freq = 69.18 kHz     (64 %), step = 6.087 kHz    (667 m%)
+    noise: freq = 75.86 kHz   (64.7 %), step = 6.675 kHz    (667 m%)
+    noise: freq = 83.18 kHz   (65.3 %), step = 7.319 kHz    (667 m%)
+    noise: freq = 91.2 kHz      (66 %), step = 8.025 kHz    (667 m%)
+    noise: freq = 100 kHz     (66.7 %), step = 8.799 kHz    (667 m%)
+    noise: freq = 109.6 kHz   (67.3 %), step = 9.648 kHz    (667 m%)
+    noise: freq = 120.2 kHz     (68 %), step = 10.58 kHz    (667 m%)
+    noise: freq = 131.8 kHz   (68.7 %), step = 11.6 kHz     (667 m%)
+    noise: freq = 144.5 kHz   (69.3 %), step = 12.72 kHz    (667 m%)
+    noise: freq = 158.5 kHz     (70 %), step = 13.95 kHz    (667 m%)
+    noise: freq = 173.8 kHz   (70.7 %), step = 15.29 kHz    (667 m%)
+    noise: freq = 190.5 kHz   (71.3 %), step = 16.77 kHz    (667 m%)
+    noise: freq = 208.9 kHz     (72 %), step = 18.38 kHz    (667 m%)
+    noise: freq = 229.1 kHz   (72.7 %), step = 20.16 kHz    (667 m%)
+    noise: freq = 251.2 kHz   (73.3 %), step = 22.1 kHz     (667 m%)
+    noise: freq = 275.4 kHz     (74 %), step = 24.23 kHz    (667 m%)
+    noise: freq = 302 kHz     (74.7 %), step = 26.57 kHz    (667 m%)
+    noise: freq = 331.1 kHz   (75.3 %), step = 29.14 kHz    (667 m%)
+    noise: freq = 363.1 kHz     (76 %), step = 31.95 kHz    (667 m%)
+    noise: freq = 398.1 kHz   (76.7 %), step = 35.03 kHz    (667 m%)
+    noise: freq = 436.5 kHz   (77.3 %), step = 38.41 kHz    (667 m%)
+    noise: freq = 478.6 kHz     (78 %), step = 42.11 kHz    (667 m%)
+    noise: freq = 524.8 kHz   (78.7 %), step = 46.18 kHz    (667 m%)
+    noise: freq = 575.4 kHz   (79.3 %), step = 50.63 kHz    (667 m%)
+    noise: freq = 631 kHz       (80 %), step = 55.52 kHz    (667 m%)
+    noise: freq = 691.8 kHz   (80.7 %), step = 60.87 kHz    (667 m%)
+    noise: freq = 758.6 kHz   (81.3 %), step = 66.75 kHz    (667 m%)
+    noise: freq = 831.8 kHz     (82 %), step = 73.19 kHz    (667 m%)
+    noise: freq = 912 kHz     (82.7 %), step = 80.25 kHz    (667 m%)
+    noise: freq = 1 MHz       (83.3 %), step = 87.99 kHz    (667 m%)
+    noise: freq = 1.096 MHz     (84 %), step = 96.48 kHz    (667 m%)
+    noise: freq = 1.202 MHz   (84.7 %), step = 105.8 kHz    (667 m%)
+    noise: freq = 1.318 MHz   (85.3 %), step = 116 kHz      (667 m%)
+    noise: freq = 1.445 MHz     (86 %), step = 127.2 kHz    (667 m%)
+    noise: freq = 1.585 MHz   (86.7 %), step = 139.5 kHz    (667 m%)
+    noise: freq = 1.738 MHz   (87.3 %), step = 152.9 kHz    (667 m%)
+    noise: freq = 1.905 MHz     (88 %), step = 167.7 kHz    (667 m%)
+    noise: freq = 2.089 MHz   (88.7 %), step = 183.8 kHz    (667 m%)
+    noise: freq = 2.291 MHz   (89.3 %), step = 201.6 kHz    (667 m%)
+    noise: freq = 2.512 MHz     (90 %), step = 221 kHz      (667 m%)
+    noise: freq = 2.754 MHz   (90.7 %), step = 242.3 kHz    (667 m%)
+    noise: freq = 3.02 MHz    (91.3 %), step = 265.7 kHz    (667 m%)
+    noise: freq = 3.311 MHz     (92 %), step = 291.4 kHz    (667 m%)
+    noise: freq = 3.631 MHz   (92.7 %), step = 319.5 kHz    (667 m%)
+    noise: freq = 3.981 MHz   (93.3 %), step = 350.3 kHz    (667 m%)
+    noise: freq = 4.365 MHz     (94 %), step = 384.1 kHz    (667 m%)
+    noise: freq = 4.786 MHz   (94.7 %), step = 421.1 kHz    (667 m%)
+    noise: freq = 5.248 MHz   (95.3 %), step = 461.8 kHz    (667 m%)
+    noise: freq = 5.754 MHz     (96 %), step = 506.3 kHz    (667 m%)
+    noise: freq = 6.31 MHz    (96.7 %), step = 555.2 kHz    (667 m%)
+    noise: freq = 6.918 MHz   (97.3 %), step = 608.7 kHz    (667 m%)
+    noise: freq = 7.586 MHz     (98 %), step = 667.5 kHz    (667 m%)
+    noise: freq = 8.318 MHz   (98.7 %), step = 731.9 kHz    (667 m%)
+    noise: freq = 9.12 MHz    (99.3 %), step = 802.5 kHz    (667 m%)
+    noise: freq = 10 MHz       (100 %), step = 879.9 kHz    (667 m%)
+Accumulated DC solution time = 0 s.
+Intrinsic noise analysis time =              30 ms.
+Total time required for noise analysis `noise': CPU = 25.997 ms, elapsed =
+        29.372 ms.
+Time accumulated: CPU = 311.952 ms, elapsed = 1.32418 s.
+Peak resident memory used = 37.3 Mbytes.
+
+modelParameter: writing model parameter values to rawfile.
+element: writing instance parameter values to rawfile.
+outputParameter: writing output parameter values to rawfile.
+designParamVals: writing netlist parameters to rawfile.
+primitives: writing primitives to rawfile.
+subckts: writing subcircuits to rawfile.
+INFO (ADE-3071): Simulation completed successfully.
+reading simulation data...
+      ...successful.
+"/dev/shm/ldo_work/sim_noise_nn2"
+> 
+Device         Param    Noise Contribution    % Of Total
+
+/I0/I_EA/M2    id       4.48675e-10           16.91     
+/I0/I_EA/M1    id       4.47983e-10           16.89     
+/I0/R1/R0      rs       4.19481e-10           15.81     
+/I0/I_EA/M4    fn       2.98498e-10           11.25     
+/I0/I_EA/M3    fn       2.73827e-10           10.32     
+/I0/I_EA/M4    id       2.25216e-10           8.49      
+/I0/I_EA/M3    id       2.06472e-10           7.78      
+/I0/R2a/R0     rs       1.04898e-10           3.95      
+/I0/R2b/R0     rs       1.04862e-10           3.95      
+/I0/I_EA/M1    fn       5.91878e-11           2.23      
+
+Integrated Noise Summary (in V^2) Sorted By Noise Contributors
+Total Summarized Noise = 2.65263e-09
+Total Input Referred Noise = 0.000164573
+The above noise summary info is for noise-noise data
+
+t
+> > 
+PVT_AND_LINE_DONE
+t
+> 

@@ -1,17 +1,10 @@
-# Microsoft Office temporary lock files
 ~$*.docx
-~$*.doc
-~$*.xlsx
-~$*.pptx
 *.tmp
-
-# Python caches
+*.bak
+.tmp_crops/
 __pycache__/
-*.py[cod]
-.venv/
-venv/
-
-# OS files
-Thumbs.db
-Desktop.ini
+*.pyc
+*.log.cdslck
+*.cdslck
 .DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+=== 1. BUILD LDO LAYOUT XL (V2) ===
+\i     printf("RES_PINS R1=(%L %L) R2a=(%L %L) R2b=(%L %L)\n" r1P r1M r2aP r2aM r2bP r2bM)
+\i   printf("LDO_LAYOUT_V2_DONE\n")
+\e *Error* The cmos130bcdlGen2 PDK library supports only the 64bit Virtuoso executable.
+\o RES_PINS R1=((-29.25 -52.31) (-29.25 -14.19)) R2a=((-24.25 -52.31) (-24.25 -14.19)) R2b=((-19.25 -52.31) (-19.25 -14.19))
+\o LDO_LAYOUT_V2_DONE
+=== 2. ASSURA DRC ===
+DRC_EXIT=0
+DRC_ERR_BYTES=0
+=== 3. ASSURA LVS ===
+LVS_EXIT=0
+Schematic and Layout Match

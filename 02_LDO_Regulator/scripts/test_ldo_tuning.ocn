@@ -1,0 +1,76 @@
+simulator('spectre)
+
+; 1) Quick DC OP & Dropout Check
+printf("\n=== 1. LDO DC OP & DROPOUT (NN, 27C) ===\n")
+design("OpAmp_90nm" "ldo_90nm_dc_tb" "schematic")
+resultsDir("/dev/shm/ldo_work/sim_tune_dc")
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+desVar("vin_val" 1.2)
+desVar("vref_val" 0.6)
+desVar("cl_val" 1e-6)
+desVar("resr_val" 0.5)
+temp(27)
+
+foreach(il '(0.0 100e-6 1e-3 5e-3 10e-3)
+  desVar("iload_val" il)
+  delete('analysis)
+  analysis('dc ?saveOppoint t)
+  run()
+  selectResult('dcOp)
+  vout = value(v("VOUT") ?result "dcOp")
+  vg   = value(v("I0.VG") ?result "dcOp")
+  vfb  = value(v("I0.VFB") ?result "dcOp")
+  iin  = -value(i("V_IN:p") ?result "dcOp")
+  iq   = iin - il
+  reg_p = pv("I0.MPASS" "region" ?result "dcOpInfo")
+  printf("IL=%6.2f mA: VOUT=%.5f V  VFB=%.5f V  VG=%.4f V  IIN=%.3f mA  IQ=%.2f uA  MPASS_reg=%L\n"
+    il*1e3 vout vfb vg iin*1e3 iq*1e6 reg_p)
+)
+
+; Dropout sweep at IL=10mA
+desVar("iload_val" 10e-3)
+delete('analysis)
+analysis('dc ?param "vin_val" ?start "0.85" ?stop "1.35" ?step "0.005" ?saveOppoint t)
+run()
+selectResult('dc)
+vo = v("VOUT")
+vnom = value(vo 1.2)
+v98 = vnom * 0.98
+v99 = vnom * 0.99
+vin_98 = cross(vo v98 1 "rising")
+vin_99 = cross(vo v99 1 "rising")
+printf("DROPOUT @10mA: VOUT(1.2V)=%.5f V | Vin(-1%%)=%.4f V (Vdo=%.1f mV) | Vin(-2%%)=%.4f V (Vdo=%.1f mV)\n"
+  vnom if(vin_99 vin_99 0.0) if(vin_99 (vin_99 - v99)*1e3 0.0)
+       if(vin_98 vin_98 0.0) if(vin_98 (vin_98 - v98)*1e3 0.0))
+
+; 2) STB Loop Stability Sweep across IL & RESR
+printf("\n=== 2. LDO STB STABILITY SWEEP (NN, 27C, CL=1uF) ===\n")
+design("OpAmp_90nm" "ldo_90nm_stb_tb" "schematic")
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+desVar("vin_val" 1.2)
+desVar("vref_val" 0.6)
+desVar("cl_val" 1e-6)
+temp(27)
+
+foreach(esr '(0.2 0.5 1.0 1.5)
+  desVar("resr_val" esr)
+  foreach(il '(100e-6 1e-3 5e-3 10e-3)
+    desVar("iload_val" il)
+    resultsDir(sprintf(nil "/dev/shm/ldo_work/sim_tune_stb_%.1f_%.1f" esr il*1e3))
+    delete('analysis)
+    analysis('stb ?start "1" ?stop "100M" ?dec "25" ?probe "/IPRB0")
+    run()
+    selectResult('stb)
+    lg = getData("loopGain" ?result "stb")
+    when(lg
+      dcg = value(db20(lg) 1.0)
+      pm  = phaseMargin(lg)
+      gm  = gainMargin(lg)
+      ugb = cross(db20(lg) 0 1 "falling")
+      printf("RESR=%4.1f Ohm | IL=%5.2f mA => DC_LG=%6.2f dB  UGBW=%8.2f kHz  PM=%6.2f deg  GM=%7.2f dB\n"
+        esr il*1e3 dcg if(ugb ugb/1e3 0.0) if(pm pm -999.0) if(gm gm -999.0))
+    )
+  )
+)
+printf("TUNE_DONE\n")
+exit()

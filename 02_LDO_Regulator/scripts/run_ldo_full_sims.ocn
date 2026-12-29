@@ -1,0 +1,380 @@
+simulator('spectre)
+; =============================================================================
+; COMPREHENSIVE LDO VERIFICATION SUITE (OpAmp_90nm/ldo_90nm, gpdk090)
+; Nominal: VIN=1.2V, VREF=0.6V, VOUT=0.9V, IL=0..10mA, CL=1uF, RESR=1.0 Ohm
+; =============================================================================
+
+; -----------------------------------------------------------------------------
+; 1) DC OPERATING POINT & ALL-MOSFET REGION AUDIT (NN, 27C, VIN=1.2V)
+; -----------------------------------------------------------------------------
+printf("\n================ 1. DC OPERATING POINT & MOSFET REGIONS ================\n")
+design("OpAmp_90nm" "ldo_90nm_dc_tb" "schematic")
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+desVar("vin_val" 1.2)
+desVar("vref_val" 0.6)
+desVar("cl_val" 1e-6)
+desVar("resr_val" 1.0)
+temp(27)
+
+foreach(il '(0.0 100e-6 1e-3 5e-3 10e-3)
+  desVar("iload_val" il)
+  resultsDir("/dev/shm/ldo_work/sim_dcop")
+  delete('analysis)
+  analysis('dc ?saveOppoint t)
+  run()
+  selectResult('dcOp)
+  vout = value(v("VOUT") ?result "dcOp")
+  vfb  = value(v("I0.VFB") ?result "dcOp")
+  vg   = value(v("I0.VG") ?result "dcOp")
+  iin  = -value(i("V_IN:p") ?result "dcOp")
+  iq   = iin - il
+  etai = if(iin > 0 (il / iin)*100.0 0.0)
+  etap = if(iin > 0 ((vout * il) / (1.2 * iin))*100.0 0.0)
+  printf("DCOP IL=%5.2fmA | VOUT=%.5fV VFB=%.5fV VG=%.4fV | IIN=%.3fmA IQ=%.2fuA etaI=%.2f%% etaP=%.2f%%\n"
+    il*1e3 vout vfb vg iin*1e3 iq*1e6 etai etap)
+  printf("     MPASS: reg=%L id=%.3fmA gm=%.2fmS gds=%.2fmS vdsat=%.3fV | EA[M8,M5,M1,M2,M3,M4,M7,M6]=%L,%L,%L,%L,%L,%L,%L,%L\n"
+    pv("I0.MPASS" "region" ?result "dcOpInfo")
+    abs(pv("I0.MPASS" "id" ?result "dcOpInfo"))*1e3
+    pv("I0.MPASS" "gm" ?result "dcOpInfo")*1e3
+    pv("I0.MPASS" "gds" ?result "dcOpInfo")*1e3
+    abs(pv("I0.MPASS" "vdsat" ?result "dcOpInfo"))
+    pv("I0.I_EA.M8" "region" ?result "dcOpInfo")
+    pv("I0.I_EA.M5" "region" ?result "dcOpInfo")
+    pv("I0.I_EA.M1" "region" ?result "dcOpInfo")
+    pv("I0.I_EA.M2" "region" ?result "dcOpInfo")
+    pv("I0.I_EA.M3" "region" ?result "dcOpInfo")
+    pv("I0.I_EA.M4" "region" ?result "dcOpInfo")
+    pv("I0.I_EA.M7" "region" ?result "dcOpInfo")
+    pv("I0.I_EA.M6" "region" ?result "dcOpInfo"))
+)
+
+; -----------------------------------------------------------------------------
+; 2) DROPOUT VOLTAGE & LINE REGULATION (VIN 0.80 -> 1.35 V)
+; -----------------------------------------------------------------------------
+printf("\n================ 2. DROPOUT & LINE REGULATION ================\n")
+foreach(crn '("NN" "SS" "FF")
+  resultsDir(sprintf(nil "/dev/shm/ldo_work/sim_line_%s" crn))
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  desVar("vin_val" 1.2)
+  desVar("iload_val" 10e-3)
+  delete('analysis)
+  analysis('dc ?param "vin_val" ?start "0.80" ?stop "1.35" ?step "0.005" ?saveOppoint t)
+  run()
+  selectResult('dc)
+  vo = v("VOUT")
+  vg = v("I0.VG")
+  iqw = -i("V_IN:p") - 10e-3
+  ocnPrint(?output sprintf(nil "/dev/shm/ldo_work/ldo_line_%s.txt" crn) vo vg iqw ?numberNotation 'scientific)
+  v110 = value(vo 1.10)
+  v120 = value(vo 1.20)
+  v132 = value(vo 1.32)
+  linereg = (v132 - v110) / (1.32 - 1.10) * 1e3
+  v99 = v120 * 0.99
+  v98 = v120 * 0.98
+  vin99 = cross(vo v99 1 "rising")
+  vin98 = cross(vo v98 1 "rising")
+  printf("LINE %s @10mA: V(1.10)=%.5fV V(1.20)=%.5fV V(1.32)=%.5fV | LineReg=%+.3f mV/V | Vdo(-1%%)=%.1f mV Vdo(-2%%)=%.1f mV\n"
+    crn v110 v120 v132 linereg
+    if(vin99 (vin99 - v99)*1e3 -1.0)
+    if(vin98 (vin98 - v98)*1e3 -1.0))
+)
+
+; Also sweep VIN at IL = 0.1mA and 1mA at NN for dropout comparison plot
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+foreach(il '(100e-6 1e-3 5e-3)
+  resultsDir(sprintf(nil "/dev/shm/ldo_work/sim_drop_%.1f" il*1e3))
+  desVar("iload_val" il)
+  delete('analysis)
+  analysis('dc ?param "vin_val" ?start "0.80" ?stop "1.35" ?step "0.005" ?saveOppoint t)
+  run()
+  selectResult('dc)
+  vo = v("VOUT")
+  ocnPrint(?output sprintf(nil "/dev/shm/ldo_work/ldo_drop_il_%.1fm.txt" il*1e3) vo ?numberNotation 'scientific)
+  v120 = value(vo 1.20)
+  v99 = v120 * 0.99
+  vin99 = cross(vo v99 1 "rising")
+  printf("DROPOUT NN @%.2fmA: V(1.2V)=%.5fV | Vdo(-1%%)=%.1f mV\n" il*1e3 v120 if(vin99 (vin99 - v99)*1e3 -1.0))
+)
+
+; -----------------------------------------------------------------------------
+; 3) LOAD REGULATION & QUIESCENT CURRENT (IL 0 -> 10 mA)
+; -----------------------------------------------------------------------------
+printf("\n================ 3. LOAD REGULATION & IQ ================\n")
+desVar("vin_val" 1.2)
+foreach(crn '("NN" "SS" "FF")
+  resultsDir(sprintf(nil "/dev/shm/ldo_work/sim_load_%s" crn))
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  delete('analysis)
+  analysis('dc ?param "iload_val" ?start "0" ?stop "10m" ?step "0.1m" ?saveOppoint t)
+  run()
+  selectResult('dc)
+  vo = v("VOUT")
+  iin = -i("V_IN:p")
+  vg = v("I0.VG")
+  ocnPrint(?output sprintf(nil "/dev/shm/ldo_work/ldo_load_%s.txt" crn) vo iin vg ?numberNotation 'scientific)
+  v00 = value(vo 0.0)
+  v01 = value(vo 100e-6)
+  v10 = value(vo 10e-3)
+  ldr = (v01 - v10) / (10.0 - 0.1) * 1e3
+  iq0 = value(iin 0.0) * 1e6
+  iq10 = (value(iin 10e-3) - 10e-3) * 1e6
+  printf("LOAD %s: V(0mA)=%.5fV V(0.1mA)=%.5fV V(10mA)=%.5fV | LoadReg=%.4f mV/mA (dV=%.3f mV) | IQ(0)=%.2fuA IQ(10m)=%.2fuA\n"
+    crn v00 v01 v10 ldr (v01-v10)*1e3 iq0 iq10)
+)
+
+; -----------------------------------------------------------------------------
+; 4) LOOP STABILITY (SPECTRE STB via IPRB0) - LOAD, CORNER & ESR SWEEPS
+; -----------------------------------------------------------------------------
+printf("\n================ 4. LOOP STABILITY (STB) ================\n")
+design("OpAmp_90nm" "ldo_90nm_stb_tb" "schematic")
+desVar("vin_val" 1.2)
+desVar("vref_val" 0.6)
+desVar("cl_val" 1e-6)
+desVar("resr_val" 1.0)
+temp(27)
+
+; 4a) Load Sweep at NN, RESR=1.0 Ohm
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+foreach(il '(0.0 100e-6 1e-3 5e-3 10e-3)
+  desVar("iload_val" il)
+  resultsDir(sprintf(nil "/dev/shm/ldo_work/sim_stb_il_%.1f" il*1e3))
+  delete('analysis)
+  analysis('stb ?start "1" ?stop "100M" ?dec "30" ?probe "/IPRB0")
+  run()
+  selectResult('stb)
+  lg = getData("loopGain" ?result "stb")
+  lg_mag = db20(lg)
+  lg_ph  = phaseDegUnwrapped(lg)
+  ocnPrint(?output sprintf(nil "/dev/shm/ldo_work/ldo_stb_il_%.1fm.txt" il*1e3) lg_mag lg_ph ?numberNotation 'scientific)
+  dcg = value(lg_mag 1.0)
+  ph0 = value(lg_ph 1.0)
+  pm_stb = getData("phaseMargin" ?result "stb_margin")
+  gm_stb = getData("gainMargin" ?result "stb_margin")
+  ugb_stb = getData("phaseMarginFreq" ?result "stb_margin")
+  gmf_stb = getData("gainMarginFreq" ?result "stb_margin")
+  printf("STB_LOAD NN IL=%5.2fmA | DC_LG=%6.2f dB ph(1Hz)=%6.1f | UGBW=%8.2f kHz | PM=%6.2f deg | GM=%7.2f dB (@%.2f MHz)\n"
+    il*1e3 dcg ph0
+    if(ugb_stb ugb_stb/1e3 0.0)
+    if(pm_stb pm_stb -999.0)
+    if(gm_stb gm_stb -999.0)
+    if(gmf_stb gmf_stb/1e6 0.0))
+)
+
+; 4b) Corner Sweep at IL=10mA and IL=0.1mA
+foreach(crn '("NN" "SS" "FF")
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  foreach(il '(100e-6 10e-3)
+    desVar("iload_val" il)
+    resultsDir(sprintf(nil "/dev/shm/ldo_work/sim_stb_%s_%.1f" crn il*1e3))
+    delete('analysis)
+    analysis('stb ?start "1" ?stop "100M" ?dec "30" ?probe "/IPRB0")
+    run()
+    selectResult('stb)
+    lg = getData("loopGain" ?result "stb")
+    when(il == 10e-3
+      ocnPrint(?output sprintf(nil "/dev/shm/ldo_work/ldo_stb_%s_10m.txt" crn) db20(lg) phaseDegUnwrapped(lg) ?numberNotation 'scientific)
+    )
+    dcg = value(db20(lg) 1.0)
+    pm_stb = getData("phaseMargin" ?result "stb_margin")
+    gm_stb = getData("gainMargin" ?result "stb_margin")
+    ugb_stb = getData("phaseMarginFreq" ?result "stb_margin")
+    printf("STB_CRN %s IL=%5.2fmA | DC_LG=%6.2f dB | UGBW=%8.2f kHz | PM=%6.2f deg | GM=%7.2f dB\n"
+      crn il*1e3 dcg if(ugb_stb ugb_stb/1e3 0.0) if(pm_stb pm_stb -999.0) if(gm_stb gm_stb -999.0))
+  )
+)
+
+; 4c) ESR Stability Boundary Sweep (NN, 27C, IL=0.1mA & 10mA)
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+foreach(esr '(0.1 0.2 0.5 1.0 2.0 5.0)
+  desVar("resr_val" esr)
+  foreach(il '(100e-6 10e-3)
+    desVar("iload_val" il)
+    resultsDir(sprintf(nil "/dev/shm/ldo_work/sim_stb_esr_%.1f_%.1f" esr il*1e3))
+    delete('analysis)
+    analysis('stb ?start "1" ?stop "100M" ?dec "25" ?probe "/IPRB0")
+    run()
+    selectResult('stb)
+    pm_stb = getData("phaseMargin" ?result "stb_margin")
+    gm_stb = getData("gainMargin" ?result "stb_margin")
+    ugb_stb = getData("phaseMarginFreq" ?result "stb_margin")
+    printf("STB_ESR RESR=%4.1f Ohm IL=%5.2fmA | UGBW=%8.2f kHz | PM=%6.2f deg | GM=%7.2f dB\n"
+      esr il*1e3 if(ugb_stb ugb_stb/1e3 0.0) if(pm_stb pm_stb -999.0) if(gm_stb gm_stb -999.0))
+  )
+)
+desVar("resr_val" 1.0)
+
+; -----------------------------------------------------------------------------
+; 5) LOAD TRANSIENT (0.1 mA <-> 10 mA, tr=tf=100ns, 5 CORNERS)
+; -----------------------------------------------------------------------------
+printf("\n================ 5. LOAD TRANSIENT (0.1 <-> 10 mA) ================\n")
+design("OpAmp_90nm" "ldo_90nm_load_tran_tb" "schematic")
+desVar("vin_val" 1.2)
+desVar("cl_val" 1e-6)
+desVar("resr_val" 1.0)
+temp(27)
+
+foreach(crn '("NN" "SS" "FF" "SF" "FS")
+  resultsDir(sprintf(nil "/dev/shm/ldo_work/sim_ltran_%s" crn))
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  delete('analysis)
+  analysis('tran ?stop "55u" ?errpreset "conservative")
+  run()
+  selectResult('tran)
+  vo = v("VOUT")
+  vg = v("I0.VG")
+  ilw = i("I_LOAD:in")
+  ocnPrint(?output sprintf(nil "/dev/shm/ldo_work/ldo_ltran_%s.txt" crn) vo vg ?numberNotation 'scientific)
+  v_init = value(vo 4.5e-6)
+  v_high = value(vo 29.0e-6)
+  v_end  = value(vo 54.0e-6)
+  vo_rise_win = clip(vo 5.0e-6 25.0e-6)
+  vo_fall_win = clip(vo 30.0e-6 50.0e-6)
+  vmin = ymin(vo_rise_win)
+  vmax = ymax(vo_fall_win)
+  dunder = (v_high - vmin) * 1e3
+  dover  = (vmax - v_end) * 1e3
+  printf("LOAD_TRAN %s: V_low=%.5fV V_high=%.5fV | Vmin=%.5fV (Undershoot=%.2f mV) | Vmax=%.5fV (Overshoot=%.2f mV)\n"
+    crn v_init v_high vmin dunder vmax dover)
+)
+
+; -----------------------------------------------------------------------------
+; 6) LINE TRANSIENT (1.10 V <-> 1.32 V, tr=tf=1us, IL=10mA)
+; -----------------------------------------------------------------------------
+printf("\n================ 6. LINE TRANSIENT (1.10 <-> 1.32 V) ================\n")
+design("OpAmp_90nm" "ldo_90nm_line_tran_tb" "schematic")
+desVar("iload_val" 10e-3)
+desVar("cl_val" 1e-6)
+desVar("resr_val" 1.0)
+temp(27)
+
+foreach(crn '("NN" "SS" "FF")
+  resultsDir(sprintf(nil "/dev/shm/ldo_work/sim_vtran_%s" crn))
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  delete('analysis)
+  analysis('tran ?stop "55u" ?errpreset "conservative")
+  run()
+  selectResult('tran)
+  vo = v("VOUT")
+  vi = v("VIN")
+  when(crn == "NN"
+    ocnPrint(?output "/dev/shm/ldo_work/ldo_vtran_NN.txt" vi vo ?numberNotation 'scientific)
+  )
+  v1 = value(vo 4.5e-6)
+  v2 = value(vo 29.0e-6)
+  vmax = ymax(clip(vo 5.0e-6 25.0e-6))
+  vmin = ymin(clip(vo 30.0e-6 50.0e-6))
+  printf("LINE_TRAN %s @10mA: V(1.10)=%.5fV V(1.32)=%.5fV | RisePeak=+%.2f mV | FallDip=-%.2f mV\n"
+    crn v1 v2 (vmax - v2)*1e3 (v1 - vmin)*1e3)
+)
+
+; -----------------------------------------------------------------------------
+; 7) PSRR & OUTPUT NOISE (ldo_90nm_psrr_tb)
+; -----------------------------------------------------------------------------
+printf("\n================ 7. PSRR & OUTPUT NOISE ================\n")
+design("OpAmp_90nm" "ldo_90nm_psrr_tb" "schematic")
+desVar("vin_val" 1.2)
+desVar("cl_val" 1e-6)
+desVar("resr_val" 1.0)
+temp(27)
+
+; 7a) PSRR across load currents (NN)
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+foreach(il '(100e-6 1e-3 10e-3)
+  desVar("iload_val" il)
+  resultsDir(sprintf(nil "/dev/shm/ldo_work/sim_psrr_il_%.1f" il*1e3))
+  delete('analysis)
+  analysis('ac ?start "10" ?stop "100M" ?dec "30")
+  run()
+  selectResult('ac)
+  psrr = -db20(v("VOUT"))
+  ocnPrint(?output sprintf(nil "/dev/shm/ldo_work/ldo_psrr_il_%.1fm.txt" il*1e3) psrr ?numberNotation 'scientific)
+  printf("PSRR NN IL=%5.2fmA: @10Hz=%.2fdB | @1kHz=%.2fdB | @10kHz=%.2fdB | @100kHz=%.2fdB | @1MHz=%.2fdB | @10MHz=%.2fdB\n"
+    il*1e3 value(psrr 10) value(psrr 1e3) value(psrr 10e3) value(psrr 100e3) value(psrr 1e6) value(psrr 10e6))
+)
+
+; 7b) PSRR corners at IL=10mA
+foreach(crn '("SS" "FF")
+  desVar("iload_val" 10e-3)
+  resultsDir(sprintf(nil "/dev/shm/ldo_work/sim_psrr_%s" crn))
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  delete('analysis)
+  analysis('ac ?start "10" ?stop "100M" ?dec "30")
+  run()
+  selectResult('ac)
+  psrr = -db20(v("VOUT"))
+  ocnPrint(?output sprintf(nil "/dev/shm/ldo_work/ldo_psrr_%s_10m.txt" crn) psrr ?numberNotation 'scientific)
+  printf("PSRR %s IL=10.00mA: @10Hz=%.2fdB | @1kHz=%.2fdB | @10kHz=%.2fdB | @100kHz=%.2fdB | @1MHz=%.2fdB | @10MHz=%.2fdB\n"
+    crn value(psrr 10) value(psrr 1e3) value(psrr 10e3) value(psrr 100e3) value(psrr 1e6) value(psrr 10e6))
+)
+
+; 7c) Output Noise (NN, 27C, IL=10mA, 10 Hz -> 10 MHz)
+modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+desVar("iload_val" 10e-3)
+resultsDir("/dev/shm/ldo_work/sim_noise_nn")
+delete('analysis)
+analysis('noise ?start "10" ?stop "10M" ?dec "30" ?p "/VOUT" ?n "/gnd!" ?oprobe "" ?iprobe "/V_IN")
+run()
+selectResult('noise)
+onoise = getData("out" ?result "noise")
+ocnPrint(?output "/dev/shm/ldo_work/ldo_noise_nn.txt" onoise ?numberNotation 'scientific)
+int_100k = sqrt(integ(onoise**2 10 100e3))
+int_10m  = sqrt(integ(onoise**2 10 10e6))
+printf("OUTPUT_NOISE NN @10mA: @100Hz=%.1f | @1kHz=%.1f | @10kHz=%.1f | @100kHz=%.1f | @1MHz=%.1f nV/rtHz | RMS(10Hz-100kHz)=%.2f uVrms | RMS(10Hz-10MHz)=%.2f uVrms\n"
+  value(onoise 100)*1e9 value(onoise 1e3)*1e9 value(onoise 10e3)*1e9 value(onoise 100e3)*1e9 value(onoise 1e6)*1e9
+  int_100k*1e6 int_10m*1e6)
+noiseSummary('integrated ?result "noise" ?from 10 ?to 10e6 ?truncateType 'byNumber ?truncateData 10 ?output "/dev/shm/ldo_work/ldo_noise_summary.txt")
+
+; -----------------------------------------------------------------------------
+; 8) 13-CORNER PVT MATRIX (STB + DCOP at IL=10mA)
+; -----------------------------------------------------------------------------
+printf("\n================ 8. 13-CORNER PVT MATRIX (IL=10mA) ================\n")
+design("OpAmp_90nm" "ldo_90nm_stb_tb" "schematic")
+desVar("vref_val" 0.6)
+desVar("iload_val" 10e-3)
+desVar("cl_val" 1e-6)
+desVar("resr_val" 1.0)
+
+pvtList = list(
+  list("NN" 1.20  27)
+  list("NN" 1.10  27)
+  list("NN" 1.32  27)
+  list("NN" 1.20 -40)
+  list("NN" 1.20  85)
+  list("SS" 1.20  27)
+  list("FF" 1.20  27)
+  list("SF" 1.20  27)
+  list("FS" 1.20  27)
+  list("SS" 1.10  85)
+  list("SS" 1.10 -40)
+  list("FF" 1.32 -40)
+  list("FF" 1.32  85)
+)
+
+foreach(c pvtList
+  crn = car(c)
+  vv  = cadr(c)
+  tt  = caddr(c)
+  resultsDir("/dev/shm/ldo_work/sim_pvt")
+  modelFile(list("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" crn))
+  desVar("vin_val" vv)
+  temp(tt)
+  delete('analysis)
+  analysis('dc ?saveOppoint t)
+  analysis('stb ?start "1" ?stop "100M" ?dec "25" ?probe "/IPRB0")
+  run()
+  vout = value(v("VOUT") ?result "dcOp")
+  vg   = value(v("VG") ?result "dcOp")
+  iin  = -value(i("V_IN:p") ?result "dcOp")
+  iq   = (iin - 10e-3)*1e6
+  lg   = getData("loopGain" ?result "stb")
+  dcg  = value(db20(lg) 1.0)
+  pm   = getData("phaseMargin" ?result "stb_margin")
+  gm   = getData("gainMargin" ?result "stb_margin")
+  ugb  = getData("phaseMarginFreq" ?result "stb_margin")
+  regp = pv("MPASS" "region" ?result "dcOpInfo")
+  printf("PVT %-2s VIN=%.2fV T=%3dC | VOUT=%.5fV VG=%.3fV IQ=%6.2fuA | LG=%5.2fdB UGBW=%7.1fkHz PM=%5.2fdeg GM=%6.2fdB MPASS=%L\n"
+    crn vv tt vout vg iq dcg if(ugb ugb/1e3 0.0) if(pm pm -999.0) if(gm gm -999.0) regp)
+)
+
+printf("\nLDO_FULL_SIMS_DONE\n")
+exit()
